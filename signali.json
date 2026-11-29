@@ -1,21 +1,14 @@
 {
  "naziv": "Zlatni signal",
  "instrument": "XAU/USD (zlato)",
- "azurirano": "2026-11-30T00:19",
+ "azurirano": "2026-11-30T00:30",
  "danas": {
-  "server_vrijeme": "2026-11-30 01:19",
-  "cijena": 3677.82,
+  "server_vrijeme": "2026-11-30 01:30",
+  "cijena": 3696.23,
   "status": "Moguća prilika uskoro",
   "status_kod": "prilika",
   "raspon": null,
   "graf": [
-   {
-    "t": "10:15",
-    "o": 3669.67,
-    "h": 3679.82,
-    "l": 3668.94,
-    "c": 3674.53
-   },
    {
     "t": "10:30",
     "o": 3674.53,
@@ -341,13 +334,20 @@
    {
     "t": "01:15",
     "o": 3671.82,
-    "h": 3678.38,
+    "h": 3703.22,
     "l": 3670.49,
-    "c": 3677.82
+    "c": 3695.96
+   },
+   {
+    "t": "01:30",
+    "o": 3695.84,
+    "h": 3696.58,
+    "l": 3694.75,
+    "c": 3696.23
    }
   ],
   "dan": {
-   "max": 3678.38,
+   "max": 3703.22,
    "min": 3649.34,
    "otvaranje": 3656.16
   },
@@ -359,7 +359,7 @@
    "ziv": true,
    "pauza": false,
    "safe": false,
-   "zivi": 1795994324,
+   "zivi": 1795995015,
    "gotov": false
   },
   "racun": {
@@ -386,23 +386,23 @@
    "ocjena": 70,
    "stanje": "neutralno",
    "pritisak": {
-    "buy": 74,
-    "sell": 26
+    "buy": 85,
+    "sell": 15
    },
-   "zivost_pct": 86,
+   "zivost_pct": 89,
    "vijesti_danas": false,
    "razlozi": [
-    "Živost tržišta 86% od uobičajene – mirnije nego inače",
+    "Živost tržišta 89% od uobičajene – mirnije nego inače",
     "Danas nema velikih US vijesti"
    ],
    "razlozi_en": [
-    "Market activity 86% of normal – quieter than usual",
+    "Market activity 89% of normal – quieter than usual",
     "No major US news today"
    ],
    "promjena": {
-    "15": 22.16,
-    "60": 36.56,
-    "240": 54.17
+    "15": 21.16,
+    "60": 52.22,
+    "240": 76.2
    },
    "nivoi": {
     "jucer": {
@@ -421,7 +421,7 @@
    "od": "2026-11-30 01:00",
    "uvjeti": [
     true,
-    true,
+    false,
     true,
     false
    ],
@@ -726,9 +726,9 @@
  },
  "x": {
   "s": "kQUMyQ3RegPv8unkpVEebw==",
-  "n": "dzAKG0DnSy1aQvzHXpXHPw==",
-  "c": "ORLeKzfTf102qUpWYu/TOws2saqjBehCngK4v/7tBPtJN3M+4QeJAI2u9Ot9W9fNl+jO7fVIv4BITwpvOgpEKL8FGfLr54m5U3RoOpw6dydmqc7KxCiiySqZLDNN3NN/mE5RMXYW223K+M3DVVk2XU1Lgzb8nerW9NNtU072eWuJVA1N91QRX2UUjh4p4hG6tO8W8QbJCF1/hvirBDAkiBotYTK4/y7w5mkpeuY/D+G/Qlw+OKEtPg52/FEM5Ib2t00bY6F+A0bVLqr9dPMYneKJq7W1B42HJq7wEJY8g1WMBwrINAqI2Vnf1U2mtPYCXlchOJ9LUavpXA3eOS+4wqSE+ciTDd/IKnmlkF9bLWMdYVWcOxej92fKn7veifLWj1Zk36IPS+336Km+rRuzapDH/4+2mxFoDqjs7PeBeRnKJrlHbzDB/7gB7CaAbdTnS4PZJL0Ug3nziJS2w0KYEaXjiXJ/RpmlKC+lXZcEjf1aYCtazKxMzeN2OAy5UNSSpD+lTFqmGAbE40RN8QgcL4fG2D1H7sjges40xEjD5ElItA1QvqskEpZghujMr5MzCqA/4gmA1xQK0PHOAtK9ccXxEm7SqgHvBUzgh9hwK4T8RTwRkTaOu26tVQBG8hVEYwLbi43egljHeg==",
-  "t": "fHc41JuiV6ao2swv/xxBrxe0IOmtRrMdqqSr9bb7JLM=",
+  "n": "HPhYBc6m4aQPENqI56L16A==",
+  "c": "lfD6EHoroqcJ3pxbKOHjeb7NUC/UZu9u6O9L0Fv7JoOIWQ9wdOF+8QzYn6BR6yPox+JLxRv1UbRhu9QfC+86SFL/LX4fYjhPkqIuWRlXJiJYrdMU/Y1RZnXgz3vs8Ftkpelxt4zxOmHbYPMZMULwhGd4JCHFA15OzIq0UQ6In4tQ2lXcglwCvl/Me1imW1CRxYfHPA9oUfJnqAEDE/+ot2d2js4c9CxDMVM7nbXuyMT/Xz/eHJJ6UUADrKPyjtKBj2qHi3YieOEiIHIeS1JXhjdEJNTZ/Sn++ihH93pLBpongGoCeabVjBJQRv71CMQ10pRAYQYyG12PPQVEOkbLqNoCwXnM9mdbh3DR0sHqs4xLJPCfDdC1SU+PFR6pmnL+4hkNBy2WN1Y5N9L0VvrWGZMLcH8pHDp3zjWAAlBbEd6kp+j9BouRkYfcjg2ochHiTdr+19KG/I7n8wK4HA5a5qvQHqTIYkYcDNcvgz9VT064i3RPQ5Ogw2TW+HbO7PFDKTF0ePxME1XgJ0C77/27IBtZA6vLYHvckxNCN7D0IiSEv/RCkZffKUkwpJ7goGiwqEqej2lmrQ7Cg1lc59A5aKxOcqNQmCAF0EBGzLTPyMXviyD+oKczl2y1m4de6gJkVVkrKCQCbGQMUA==",
+  "t": "yl0IAT9zV/8HDtX090a4OmyMho9RQPC1NSnaYXucGsg=",
   "i": 150000
  }
 }
