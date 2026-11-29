@@ -528,7 +528,7 @@
   <!-- ===================== DANAS ===================== -->
   <section id="t-danas">
     <div id="baner"></div>
-    <div class="k" id="moj-k" hidden style="cursor:pointer"></div>
+    <div id="moj-k" hidden></div>
     <div class="k lux">
       <div class="rub-odsjaj"></div><div class="lux-nas">◎ MARKET RADAR</div>
       <svg class="lux-svijece l" viewBox="0 0 112 120" preserveAspectRatio="none"><g stroke="#20D879" fill="#20D879"><line x1="6" x2="6" y1="50" y2="95"/><rect x="3" y="67" width="6" height="18"/></g><g stroke="#20D879" fill="#20D879"><line x1="17" x2="17" y1="49" y2="80"/><rect x="14" y="61" width="6" height="21"/></g><g stroke="#20D879" fill="#20D879"><line x1="28" x2="28" y1="52" y2="86"/><rect x="25" y="65" width="6" height="17"/></g><g stroke="#20D879" fill="#20D879"><line x1="39" x2="39" y1="38" y2="77"/><rect x="36" y="53" width="6" height="10"/></g><g stroke="#20D879" fill="#20D879"><line x1="50" x2="50" y1="40" y2="68"/><rect x="47" y="50" width="6" height="17"/></g><g stroke="#20D879" fill="#20D879"><line x1="61" x2="61" y1="37" y2="80"/><rect x="58" y="55" width="6" height="16"/></g><g stroke="#20D879" fill="#20D879"><line x1="72" x2="72" y1="36" y2="77"/><rect x="69" y="48" width="6" height="12"/></g><g stroke="#20D879" fill="#20D879"><line x1="83" x2="83" y1="26" y2="63"/><rect x="80" y="40" width="6" height="16"/></g><g stroke="#20D879" fill="#20D879"><line x1="94" x2="94" y1="24" y2="56"/><rect x="91" y="37" width="6" height="15"/></g><g stroke="#20D879" fill="#20D879"><line x1="105" x2="105" y1="22" y2="53"/><rect x="102" y="30" width="6" height="22"/></g></svg>
@@ -768,7 +768,7 @@
   </section>
 </main>
 <footer id="upoz"></footer>
-<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v6.5</div>
+<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v6.6</div>
 <div class="sloj" id="sloj"></div>
 <div class="list" id="list"><div class="rucka"></div><div id="list-sadrzaj"></div></div>
 <div class="toast" id="toast"></div>
@@ -1648,7 +1648,7 @@ donacije();
 </script>
 <script>
 /* ---------- PRIVATNO: kopir (sifrirano, vidi samo vlasnik) ----------
-   Podaci dolaze kao d.x (sifrirano lozinkom KOPIR_LOZINKA). Otkljucavanje: 5x tap na "Zlatni signal · v6.5". */
+   Podaci dolaze kao d.x (sifrirano lozinkom KOPIR_LOZINKA). Otkljucavanje: 5x tap na "Zlatni signal · v6.6". */
 const MOJ_KLJUC = "zs_pk";
 let MOJ_POD = null;
 async function mojDesifriraj(x, loz) {
@@ -1678,24 +1678,31 @@ async function mojOsvjezi(d) {
   const k = $("moj-k"), loz = mojLoz();
   if (!k) return;
   if (!loz || !d || !d.x) { k.hidden = true; MOJ_POD = null; return; }
-  try { MOJ_POD = await mojDesifriraj(d.x, loz); } catch (e) { k.hidden = true; MOJ_POD = null; return; }
-  const p = MOJ_POD, o = p.otvorene || [];
+  let p;
+  try { p = await mojDesifriraj(d.x, loz); } catch (e) { k.hidden = true; MOJ_POD = null; return; }
+  MOJ_POD = p.lista || [p];            // vise kopira (nova verzija) ili jedan (stara)
   k.hidden = false;
-  k.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <b style="font-size:15px">🔐 Moj kopir <small style="color:var(--s);font-weight:600">· samo ti vidiš</small></b>
+  k.innerHTML = MOJ_POD.map((p, i) => {
+    const o = p.otvorene || [];
+    return `<div class="k" data-i="${i}" style="cursor:pointer">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <b style="font-size:15px">🔐 ${esc(p.naziv || "Moj kopir")} <small style="color:var(--s);font-weight:600">· samo ti vidiš</small></b>
       <span class="chip" style="font-size:11px;padding:4px 9px;color:${p.ziv ? "var(--g)" : "var(--r)"}">● ${p.ziv ? "radi" : "nema veze"}</span></div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center">
       <div><small style="color:var(--s)">Danas</small><br><b class="num">${mojUsd(p.danas)}</b></div>
       <div><small style="color:var(--s)">Tjedan</small><br><b class="num">${mojUsd(p.tjedan)}</b></div>
       <div><small style="color:var(--s)">Ukupno</small><br><b class="num">${mojUsd(p.ukupno)}</b></div></div>
-    <div style="margin-top:10px;font-size:12.5px;color:var(--s)">${o.length ? o.map(x => `${x.s > 0 ? "🟢 BUY" : "🔴 SELL"} ${x.lot} @ ${x.ulaz} → ${mojUsd(x.usd)}`).join("<br>") : "Nema otvorene kopije"} · detalji ›</div>`;
+    <div style="margin-top:10px;font-size:12.5px;color:var(--s)">${o.length ? o.map(x => `${x.s > 0 ? "🟢 BUY" : "🔴 SELL"} ${x.lot} @ ${x.ulaz} → ${mojUsd(x.usd)}`).join("<br>") : "Nema otvorene kopije"} · detalji ›</div></div>`;
+  }).join("");
+  k.querySelectorAll(".k[data-i]").forEach(el => el.onclick = () => mojDetalji(+el.dataset.i));
 }
-function mojDetalji() {
-  const p = MOJ_POD; if (!p) return;
+function mojDetalji(i) {
+  if (!MOJ_POD || !MOJ_POD.length) return;
+  const p = MOJ_POD[i || 0] || MOJ_POD[0];
   const red = x => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
      <span>${esc(x.t.slice(5))} · ${x.s > 0 ? "BUY" : "SELL"} ${x.lot}<br><small style="color:var(--s)">${x.ulaz} → ${x.izlaz} (${x.pomak >= 0 ? "+" : ""}${x.pomak} $${x.izvor != null ? `, izvor ${x.izvor >= 0 ? "+" : ""}${x.izvor} $` : ""})</small></span>
      <b class="num">${mojUsd(x.usd)}</b></div>`;
-  $("list-sadrzaj").innerHTML = `<h2>🔐 Moj kopir</h2>
+  $("list-sadrzaj").innerHTML = `<h2>🔐 ${esc(p.naziv || "Moj kopir")}</h2>
     <p class="op" style="font-size:12.5px">Demo test · lot ${p.lot} · ažurirano ${esc((p.azurirano || "").slice(11, 16))}</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:10px 0">
       <div>Trejdova: <b>${p.broj}</b></div><div>Dobitnih: <b>${p.dobitnih ?? "—"}%</b></div>
@@ -1728,9 +1735,8 @@ function mojOtkljucaj() {
   const v = $("ver"); if (!v) return;
   v.addEventListener("click", () => {
     const sad = Date.now(); if (sad - t0 > 3000) n = 0; t0 = sad;
-    if (++n >= 5) { n = 0; mojLoz() && MOJ_POD ? mojDetalji() : mojOtkljucaj(); }
+    if (++n >= 5) { n = 0; mojLoz() && MOJ_POD ? mojDetalji(0) : mojOtkljucaj(); }
   });
-  const k = $("moj-k"); if (k) k.addEventListener("click", mojDetalji);
 })();
 </script>
 </body>
