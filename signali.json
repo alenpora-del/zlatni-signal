@@ -1,12 +1,12 @@
 {
  "naziv": "Zlatni signal",
  "instrument": "XAU/USD (zlato)",
- "azurirano": "2026-11-29T22:54",
+ "azurirano": "2026-11-29T23:00",
  "danas": {
-  "server_vrijeme": "2026-11-29 23:54",
+  "server_vrijeme": "2026-11-30 00:00",
   "cijena": 3654.03,
-  "status": "Vikend - tržište zatvoreno",
-  "status_kod": "vikend",
+  "status": "Analiziram tržište",
+  "status_kod": "analiza",
   "raspon": null,
   "graf": [
    {
@@ -353,13 +353,13 @@
   },
   "gotov": false,
   "signal": null,
-  "ulaz_do_utc": "2026-11-29T19:00:00Z",
-  "kraj_utc": "2026-11-29T20:00:00Z",
+  "ulaz_do_utc": "2026-11-30T19:00:00Z",
+  "kraj_utc": "2026-11-30T20:00:00Z",
   "bot": {
    "ziv": true,
    "pauza": false,
    "safe": false,
-   "zivi": 1795989282,
+   "zivi": 1795989582,
    "gotov": false
   },
   "racun": {
@@ -377,10 +377,11 @@
     9800.46,
     9800.46,
     9800.46,
+    9800.46,
     9800.46
    ]
   },
-  "sljedeci_radni": "2026-11-30",
+  "sljedeci_radni": "2026-12-01",
   "puls": {
    "ocjena": 70,
    "stanje": "neutralno",
@@ -415,7 +416,7 @@
    }
   },
   "radar": {
-   "faza": "miruje"
+   "faza": "skenira"
   },
   "dnevnik": [
    "Analiziram tržište…"
@@ -470,7 +471,29 @@
  },
  "pratitelja": 24,
  "verzija": 5,
- "vijesti": [],
+ "vijesti": [
+  {
+   "utc": "2026-12-04T13:30:00Z",
+   "naziv": "Average Hourly Earnings m/m",
+   "prognoza": "0.3%",
+   "prethodno": "0.4%",
+   "objavljeno": null
+  },
+  {
+   "utc": "2026-12-04T13:30:00Z",
+   "naziv": "Non-Farm Employment Change",
+   "prognoza": "92K",
+   "prethodno": "165K",
+   "objavljeno": null
+  },
+  {
+   "utc": "2026-12-04T13:30:00Z",
+   "naziv": "Unemployment Rate",
+   "prognoza": "4.1%",
+   "prethodno": "4.1%",
+   "objavljeno": null
+  }
+ ],
  "dani": {
   "2026-09-16": {
    "z": "vijest"
@@ -543,6 +566,16 @@
   }
  },
  "dnevnik_dana": [
+  {
+   "dan": "2026-11-30",
+   "trejdova": 0,
+   "R": 0,
+   "otvoren": false,
+   "obrazaca": 0,
+   "odbijeno": 0,
+   "razlog": "Nije bilo kvalitetnog obrasca",
+   "razlog_en": "No quality setup appeared"
+  },
   {
    "dan": "2026-11-27",
    "trejdova": 0,
@@ -684,9 +717,9 @@
  },
  "x": {
   "s": "kQUMyQ3RegPv8unkpVEebw==",
-  "n": "Iqf8pQdOLlQYkyCbF5sLNw==",
-  "c": "6F30AJtal3+aaBp+H+PietgJTtd3zCRZwiYQRCTINBX77zSMghBTax3WHuy2RuPoLn/TooBdRdqzlMwQSkTmiRyxCReu5Wiqnklt7GzQWmSPLPvhgkAuy2S789HUkq1jD9FSacHB9OENI/OpLxPNoENO/ZSckhWyem5/tihcptjXWYndbMNtIEyaKekcIttOB+Di6ThgRx32dpNuuBmln3oP+BD/DP5b/nZqlAnaVrPehhcnTWlQ45ikBU5hlb7eo8na6Ay+5AfSraiaGvH9YZR2bB0UbEcHvKN5sGl+1cspANZ6JRRjB5+A9/v1Ij+nvv9ICD4boa/+SlnPflMr4VUA8ZEbXiJE54n1Harc5aZfxUB3s8lF0Or1BZRnDGvMLCJ9c16ZOj0xJHE1pXWqFjdjoWlBfR9FoB90PW3db6zCN2XvBLx03AYzgidhA29OZoRNBBUwLawZyb1EwaYZ41apbd+gI0TZR2O2bYQM82VAuihO/r9rOIUamfjv4w8/Q+j4WqavVSnQd7XYt+ijjN9z6S9NA+/pd0dfRBc8Y9nAiYlyu0HbRdMRJReInb68Zv/6IzWedM9wtXWaIn+0q6TlifjLuVLKAetahkXJ/B0ssB/1I/2SD6XqdP2U3Sy6Glgbr+bIOG1mIA==",
-  "t": "RakPcN751Db7XCm2UGGS5ek53fF2YqjyargKt45XvU0=",
+  "n": "HjfhV3UUSH/so/P4GauMLg==",
+  "c": "tYu5Kyu2Cz7eOdt++fM1agEyBifApZsLCYwroqXdlXjzzd6AOzmfp3v53YGX4uOiOTupI/G5mb77tNhdK8wnTewNVYg0jA2GYpbKOXRSqkecVdPmCGFHL7aPDc1d4NCD5uM+pDaUJevDbU4ydKeMxGfy9egZsdmCj/FecScXzmHEZAhFgf4PLA9HixuaGQpFzW911MX66qdlpqSp2S4atTwF9eGpG7s2Y+7CCf6sorjlogy30D2k7NYWSvqmjZLNZWyApD3PdUn6W4Y0IfRR6K0HNpfWaMGv0Xkxfecnqti5Jb1MhwNIfMG7UIGtGZJAaB9tEEjLo5sWumD743rCmu8ZuRguLURvSnTkAVfhI5Gr03vBtJtFojU3DSLXSuWxJ55SfnbAo4tPFCmdXQHJA/zOWPR7XuGPa2TtR05zwIrpXsvYB0cFENvE9fydnUO5LvPx8bHJmWyCzmx2Y4SeiSCBigkU75CvdEZCP0IOu9b2B4odgC1cq3b6pQIF/0Ip+EVGiOgWVN7aCIhLXU1edeF7kEG6CEf+xbJW3iWCd0LWdbrjIb3L+ddmsldH3rghsEH+xMzBYC+b/ozZI1IGH3t5zst5BIfs+iN22qGEMrG6f7Jd4X54TpheBiJ5iu+iksIXj221vmHpBg==",
+  "t": "Vw9I5G75puHZXQdyjtwPtJDGUk8qOV+tvSg1sqmRb/c=",
   "i": 150000
  }
 }
