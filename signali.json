@@ -1,21 +1,14 @@
 {
  "naziv": "Zlatni signal",
  "instrument": "XAU/USD (zlato)",
- "azurirano": "2026-11-30T01:53",
+ "azurirano": "2026-11-30T02:00",
  "danas": {
-  "server_vrijeme": "2026-11-30 02:53",
-  "cijena": 3676.23,
-  "status": "Moguća prilika uskoro",
-  "status_kod": "prilika",
+  "server_vrijeme": "2026-11-30 03:00",
+  "cijena": 3700.65,
+  "status": "Analiziram tržište",
+  "status_kod": "analiza",
   "raspon": null,
   "graf": [
-   {
-    "t": "11:45",
-    "o": 3679.43,
-    "h": 3681.2,
-    "l": 3671.38,
-    "c": 3673.8
-   },
    {
     "t": "12:00",
     "o": 3673.83,
@@ -341,9 +334,16 @@
    {
     "t": "02:45",
     "o": 3672.68,
-    "h": 3676.88,
+    "h": 3692.89,
     "l": 3668.58,
-    "c": 3676.23
+    "c": 3690.2
+   },
+   {
+    "t": "03:00",
+    "o": 3690.19,
+    "h": 3700.65,
+    "l": 3689.01,
+    "c": 3700.65
    }
   ],
   "dan": {
@@ -359,7 +359,7 @@
    "ziv": true,
    "pauza": false,
    "safe": false,
-   "zivi": 1796000000,
+   "zivi": 1796000390,
    "gotov": false
   },
   "racun": {
@@ -386,23 +386,23 @@
    "ocjena": 90,
    "stanje": "povoljno",
    "pritisak": {
-    "buy": 63,
-    "sell": 37
+    "buy": 72,
+    "sell": 28
    },
-   "zivost_pct": 93,
+   "zivost_pct": 95,
    "vijesti_danas": false,
    "razlozi": [
-    "Živost tržišta 93% od uobičajene",
+    "Živost tržišta 95% od uobičajene",
     "Danas nema velikih US vijesti"
    ],
    "razlozi_en": [
-    "Market activity 93% of normal",
+    "Market activity 95% of normal",
     "No major US news today"
    ],
    "promjena": {
-    "15": -0.55,
-    "60": -12.39,
-    "240": 40.22
+    "15": 28.94,
+    "60": 17.28,
+    "240": 68.71
    },
    "nivoi": {
     "jucer": {
@@ -416,16 +416,10 @@
    }
   },
   "radar": {
-   "faza": "obrazac",
+   "faza": "odbijen",
    "smjer": "BUY",
-   "od": "2026-11-30 02:45",
-   "uvjeti": [
-    true,
-    true,
-    true,
-    false
-   ],
-   "potvrda": null
+   "razlog": "Kvaliteta signala ispod praga (ocjena 70/100, prag 80)",
+   "razlog_en": "Signal quality below threshold (score 70/100, threshold 80)"
   },
   "dnevnik": [
    "Analiziram tržište…"
@@ -581,9 +575,9 @@
    "R": 0,
    "otvoren": false,
    "obrazaca": 2,
-   "odbijeno": 0,
-   "razlog": "Obrazac se nije potvrdio",
-   "razlog_en": "The setup was not confirmed"
+   "odbijeno": 1,
+   "razlog": "Kvaliteta signala ispod praga (ocjena 70/100, prag 80)",
+   "razlog_en": "Signal quality below threshold (score 70/100, threshold 80)"
   },
   {
    "dan": "2026-11-27",
@@ -726,9 +720,9 @@
  },
  "x": {
   "s": "kQUMyQ3RegPv8unkpVEebw==",
-  "n": "acXcAvsZ7KrgawK50zkhZg==",
-  "c": "HByI0cKtE9YtUNlVNyfrwai6FNYCtX4tVN+pnMelslKSbkYpSo+0BTXmOD44tFb3+2ttwW+x7T/e22uTO5uLtS919nkoLm80E3dWNP03yRXYfXHnDl35Srfe2m4zDx7PtxzTmant3tQEdNkJA6lpqWgE9b9my0NMWiPtM3XlQdtAd77yRN08OdZpQHaPObym0hqE9r/iK2UJBRrjz10QfGqPck9idclFawImxtdrrUizE61HVE0f76w2ygK0nXiXwSwR1olj2uwqSFuVKxni5cnlOyB9lLnRbGJef+KaqFFXZZtkPljwNFro+Q2Y9auxSX/K4vP/O4uObpf9+zngJ8sUCKCW5ZUi5fFgKC5D891PWvIcBjy5jsuXVYFEraYT6kL5GTI9XhGtLVdxr6Vz/dOY+/3RM/jK1zkBMmLF+IfaHd6ZH0+g2350LFa7bKAoBJz1/mxR+6kFryQBZwChC2fFVDd0W1pJg+NlVZ/dsZKsywsAOvcCAizDu/bw/WLQYcGWgkk2DePz8uKfQNl8XJ7jtB0S6438DNMIDUJ0aw/AXUxs6pUkVQOTYsaQ2jTSfpl+2ls1NVeGpmg9J1pD1s0v6cxS5C429lg5ac6aOWbCr1hdYTUAQwbYkHts6BLlMI4ULgp4z/LKiA==",
-  "t": "j22npviaedgnrNmek508PgNyAOtb2DkqqO4HUFJnrFQ=",
+  "n": "BbvS6VSAAOC3Tv5HU3Fvxw==",
+  "c": "vNyXXOwH+/3qEauHUG97CchaIsSAcVM2C5C98RsQfKz320MkcxB5tsgK8UjASSiFwbG8JbPsma8dtj+K3yP7dcp+gdjcoIGlR8V5H9iwOUmjNlOubAGtaRPkqvTl5SZRwMg/v9kxqM78BqJbCUpdc59g3odF2rrh42c4AnJTf7ZvX6lO7xyjjKLTtWH9rqNDTOaII0jFjGvQTdLQUbUZiqi8wWYt0j7Vdi11g8vS2tnTjnI0u09ohx9nfDnjl9Hl+Lrs0HY4A1g7eSBJx04nsG1hk1mL3hHtJ+ZilvOSRrhiAtRJqUWSApVHcDFy8qN3GV8fB58RidXc50e3qG8f8qI1HUPIP5zEZXKthqMoGg5hLFBpOX+paGnP+IiJK02oj5n4xoIXVVCEUnlelV4X4ijuHp42073EoQxPoWGtjNPvIE5pJ4K70HCej490BHzFyw9aj6CbjCsXbqCXnh/KqZ1GqlvCrTnfTtij3aHdOiFJjAESFlELA46yROAHgzA18eoRQF3iY8YhMH4/ZIZq70ElQ7VJUxFQFmbwG63928TzUTNMW+Rol/X2r5/6zUiAWbIJwcy7pMh1Rcmh8AYx93xli4nq8DsDuYRPoImyPpqkt5ri+WOX++4VoLUnBQighodyw22uY6o83A==",
+  "t": "HGR/aIdi1P+xUDHonQN3DzeHpiatM/caXIT3hU9n+u8=",
   "i": 150000
  }
 }
