@@ -1,21 +1,14 @@
 {
  "naziv": "Zlatni signal",
  "instrument": "XAU/USD (zlato)",
- "azurirano": "2026-11-30T03:14",
+ "azurirano": "2026-11-30T03:15",
  "danas": {
-  "server_vrijeme": "2026-11-30 04:14",
-  "cijena": 3664.14,
-  "status": "Analiziram tržište",
-  "status_kod": "analiza",
+  "server_vrijeme": "2026-11-30 04:15",
+  "cijena": 3666.6,
+  "status": "Moguća prilika uskoro",
+  "status_kod": "prilika",
   "raspon": null,
   "graf": [
-   {
-    "t": "13:00",
-    "o": 3679.32,
-    "h": 3679.32,
-    "l": 3674.83,
-    "c": 3675.44
-   },
    {
     "t": "13:15",
     "o": 3675.46,
@@ -343,7 +336,14 @@
     "o": 3672.5,
     "h": 3672.92,
     "l": 3659.08,
-    "c": 3664.14
+    "c": 3666.67
+   },
+   {
+    "t": "04:15",
+    "o": 3666.71,
+    "h": 3667.12,
+    "l": 3665.43,
+    "c": 3666.6
    }
   ],
   "dan": {
@@ -359,7 +359,7 @@
    "ziv": true,
    "pauza": false,
    "safe": false,
-   "zivi": 1796004836,
+   "zivi": 1796004926,
    "gotov": false
   },
   "racun": {
@@ -386,23 +386,23 @@
    "ocjena": 100,
    "stanje": "povoljno",
    "pritisak": {
-    "buy": 61,
-    "sell": 39
+    "buy": 58,
+    "sell": 42
    },
-   "zivost_pct": 101,
+   "zivost_pct": 102,
    "vijesti_danas": false,
    "razlozi": [
-    "Živost tržišta 101% od uobičajene",
+    "Živost tržišta 102% od uobičajene",
     "Danas nema velikih US vijesti"
    ],
    "razlozi_en": [
-    "Market activity 101% of normal",
+    "Market activity 102% of normal",
     "No major US news today"
    ],
    "promjena": {
-    "15": -8.31,
-    "60": -16.44,
-    "240": 22.76
+    "15": -1.12,
+    "60": -17.28,
+    "240": 26.82
    },
    "nivoi": {
     "jucer": {
@@ -416,7 +416,16 @@
    }
   },
   "radar": {
-   "faza": "skenira"
+   "faza": "obrazac",
+   "smjer": "BUY",
+   "od": "2026-11-30 04:15",
+   "uvjeti": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "potvrda": null
   },
   "dnevnik": [
    "Analiziram tržište…"
@@ -571,7 +580,7 @@
    "trejdova": 0,
    "R": 0,
    "otvoren": false,
-   "obrazaca": 2,
+   "obrazaca": 3,
    "odbijeno": 1,
    "razlog": "Kvaliteta signala ispod praga (ocjena 70/100, prag 80)",
    "razlog_en": "Signal quality below threshold (score 70/100, threshold 80)"
@@ -717,9 +726,9 @@
  },
  "x": {
   "s": "kQUMyQ3RegPv8unkpVEebw==",
-  "n": "riZmF2DnZ5g7WF8jaev3yQ==",
-  "c": "2gCRdBWjM62Iq79RVcimfs0RAX0ce13GRloEpj2Y6RhSu2RYgcZ0oAotsg+ZyeCy+n3gkyUKShIMkBjWtupsHlWlg3lO5OXTRqCzjIq8JcnQ+wR26sieXVtzkM9nsWbHmEb9n1qwnXq4EJtERsIcGgftRGcFG4hZGW2osHuabLyGeUdWRJObGk3nj9kE5dGuLSQ4QtIR6qxAPAMd34reexw2kI5tWXAneGh2gv6fAqMI9irWlehAkrW5mhA+1fZIm4xWVIU+eMByzuWGGdJVMxuK3z6CWrb/EGP1uXQ06uaZuNI6mRthOPEfYc9H8RPjsV46l7MC9znezUrE+qMTM++c/SeFkqfYSaG2Ijc94CHviuIGGV869na4qWI4iZbmGaeGXHbCgKYYF+VEfT1hCjSXBnEBQ6ihYoxESUMPOrIWV2jwOyNSKjfXBaHtANeis5iOaL5YIJjZy+0yfhjNPe4n+mHSX2cGHqxdfhoIPT9HSmvSj0MU/HfKWj3mDc1c2XMYmJG+SrvRp4R5sumMaMoTfAVW7PjYfJs4JBUWK/c/qQUTMc87P7xrJw+z2g1q58DGmYQITqIIk3Ymb0sGoSJ9gYpB9z7AexZsI7g+ZWs7PqD/vrNxtAOnK+C5YnEoA82+6bi+KmgxzQ==",
-  "t": "k2v5S5pht+I/mibQLfvVglUlKBv4NAiRI81c7GZJZ4A=",
+  "n": "JDZzt55V5dSzxNfp0ZBQLQ==",
+  "c": "cIj9+v9bBA1v093csHVQJ3R4gUUB5H7GWIYbi262CcG3i2yJ2yemUyh2nL0WfF8M1xS6UTEyQxSTyZo6PL5qII3fDWCvP2ATKLhWu0A60U7pxkKZG1bPMGYEXaiqeLFyHJ8XrFl79SO9OsZlIGcF7Co7JRj6NvhpuGxsC+0IdwiiN6vOD1dMpM1/mh/CpqF8i23mKRr09QtAJ2ktMUybJ6LxqOYeNM2DrptBgRCDH4A/+ebSZNntU+iyNtzel32Ki2U9zbZuT/tpLYGAM+oYvjOeor6OFfcsH0Fiw6/QS5+58IpUWRbn0sZb6/wm3wPWt8jt+oXWKOLzAjTksB4eouJ6AaXRogtI+pASwrfgBb4zdB8IIowuFwHak1KcehieyHJdWLhPsnL7PEvgEjJkMF1Yneq/sBqrXYiwa/EHkjjiDnjE9QhXzVazpfSM1xRFAUYku75moJvM44VWBHxDpwe3WDHV4bee2lWly0UErlG4JgeLo8T9U7pRqFCElMlMtbsuyr88xkp6kbRXE3Idp3WwJ9gKzGMGojK7zg0ylG8vSQnUIFkhgPkW0gPZUPKvyR5OLJ/DcyAGpKCjOfkd/D9dYzpZVNHFSIge58aU1XH7Q1eFfO0SI1bwzFZ7nTcao6qe+7RrdJgK9A==",
+  "t": "04kjS5f0sD8G4JDrC169j6BSJdOEI+28V2BZYh8X7/4=",
   "i": 150000
  }
 }
