@@ -80,6 +80,20 @@
   body.prep-mod #t-rez > .k{display:none !important}
   .pr-st{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--s)}
   .pr-st.akt{background:rgba(32,216,121,.15);color:var(--g)}
+  .pk2 .pk-sm{padding:3px 9px;border-radius:8px;font-size:12px;letter-spacing:.5px}.pk2 .pk-sm.b{background:rgba(32,216,121,.16);color:var(--g)}.pk2 .pk-sm.s{background:rgba(255,82,82,.16);color:var(--c)}
+  .pk2 .h{color:var(--t)}.pk2 .h small b{font-size:14px}
+  .pk-red{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .pk-red div,.pk-tp div{background:rgba(0,0,0,.22);border-radius:12px;padding:8px 10px}
+  .pk-red span,.pk-tp span{display:block;font-size:10px;color:var(--s);text-transform:uppercase;letter-spacing:.6px}
+  .pk-red b{font-size:17px}
+  .pk-tp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .pk-tp div{position:relative;text-align:center;padding:7px 4px}.pk-tp b{font-size:13.5px;color:var(--g)}
+  .pk-tp div.ok{background:rgba(32,216,121,.16);border:1px solid rgba(32,216,121,.4)}.pk-tp i{position:absolute;top:3px;right:6px;font-style:normal;color:var(--g);font-size:11px}
+  .kp{cursor:pointer;transition:transform .1s,box-shadow .2s}.kp:active{transform:scale(.95)}
+  .kop-ok{box-shadow:0 0 0 2px var(--zs) inset}
+  .pk-sve{width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1px solid rgba(255,217,120,.45);background:rgba(255,217,120,.12);color:var(--zs);font-weight:700;font-size:14px}
+  .prep .pk-hint{font-size:11px;text-align:center;margin-top:6px}
+  
   /* ---- v8.1: statistika zlata ---- */
   .sz-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
   .sz-g div{background:rgba(255,255,255,.04);border-radius:12px;padding:9px 4px;text-align:center}
@@ -100,7 +114,7 @@
   .sz-t{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.sz-t td,.sz-t th{padding:7px 4px;text-align:right}
   .sz-t th{font-size:10px;color:var(--s);font-weight:600;text-transform:uppercase}.sz-t td:first-child,.sz-t th:first-child{text-align:left}
   .sz-t tr+tr td{border-top:1px solid rgba(255,255,255,.05)}
-  /* ---- v8: kopiri sa izvorom ---- */
+  /* ---- v8: kopiri ---- */
   body.kop .lux, body.kop #k-motor, body.kop #k-radar, body.kop #k-nas, body.kop #k-racun, body.kop .tri3, body.kop .k:has(> .tri),
   body.kop #k-dodatne, body.kop #k-sig-w, body.kop #t-rez > .k, body.kop .vjer, body.kop #k-ghost, body.kop .k:has(#dnevnik) {display:none !important}
   .kp-k .nas a{color:var(--zs);text-decoration:none}
@@ -864,7 +878,7 @@
   </section>
 </main>
 <footer id="upoz"></footer>
-<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v8.4</div>
+<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v9.1</div>
 <div class="sloj" id="sloj"></div>
 <div class="list" id="list"><div class="rucka"></div><div id="list-sadrzaj"></div></div>
 <div class="toast" id="toast"></div>
@@ -953,7 +967,9 @@ async function kopiraj(txt, btn) {
   if (btn) { const st = btn.textContent; btn.textContent = "✓"; btn.classList.add("ok"); setTimeout(() => { btn.textContent = st; btn.classList.remove("ok"); }, 1600); }
   toast("✓ " + T("Kopirano: ", "Copied: ") + txt); haptic("success");
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-kop]"); if (b) kopiraj(b.dataset.kop, b); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-kop]"); if (!b) return;
+  if (b.classList.contains("kp") || b.classList.contains("pk-sve")) { kopiraj(b.dataset.kop); b.classList.add("kop-ok"); setTimeout(() => b.classList.remove("kop-ok"), 900); }
+  else kopiraj(b.dataset.kop, b); });
 
 /* ---------- štednja: kartice izvan ekrana ne animiraju ---------- */
 const IO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("van", !e.isIntersecting)), {rootMargin: "80px"}) : null;
@@ -1295,22 +1311,28 @@ function prepRezultati(d) {
   const w = $("prep-rez");
   if (d.mod === "kopiri") { document.body.classList.remove("prep-mod"); w.innerHTML = ""; return; }
   document.body.classList.add("prep-mod");
-  const L = d.preporuke || [], f = x => (+x).toFixed(2).replace(/\.?0+$/, ""), pp = v => `<span class="${v >= 0 ? "g" : "c"}">${v >= 0 ? "+" : ""}${v || 0}</span>`;
-  const got = L.filter(p => p.stanje === "gotova"), akt = L.filter(p => p.stanje === "aktivna"), dob = got.filter(p => p.pips > 0).length;
-  const sum = got.reduce((a, p) => a + (p.pips || 0), 0);
-  const ST = {gotova: T("završena", "closed"), aktivna: T("aktivna", "active"), ceka: T("čeka ulaz", "pending"), "nije aktivirana": T("ulaz nije dosegnut", "entry not reached")};
-  const mj = {}; got.forEach(p => { const k = p.t.slice(0, 7); mj[k] = (mj[k] || 0) + p.pips; });
-  w.innerHTML = `<div class="k"><div class="nas">💡 ${T("Rezultati preporuka", "Recommendation results")}<span class="tag p des">${T("stvarne cijene", "live prices")}</span></div>
-    <div class="kp-red"><div><span>${T("Završenih", "Closed")}</span><b class="num">${got.length}</b></div><div><span>${T("Dobitnih", "Winners")}</span><b class="num">${got.length ? Math.round(100 * dob / got.length) + "%" : "—"}</b></div>
-    <div><span>Pips</span><b class="num">${pp(sum)}</b></div><div><span>${T("Aktivne", "Active")}</span><b class="num">${akt.length}</b></div></div>
-    ${Object.keys(mj).length ? `<div class="kp-li" style="margin-top:10px"><div>${T("Po mjesecima", "By month")}</div><div style="text-align:right">${Object.entries(mj).sort().reverse().map(([k, v]) => `${k.slice(5)}/${k.slice(2, 4)}: ${pp(v)}`).join(" · ")}</div></div>` : ""}
-    <p class="info-t" style="margin-top:10px">${T("Mjereno na stvarnim cijenama brokera: 4 jednaka dijela na TP1–TP4, na TP1 stop ide 1$ u profit, na svakom sljedećem TP-u na prethodni. Ako je cijena na ulazu ili bolja – ulaz odmah, inače čeka ulaz do 60 min. Pips = prosjek sva 4 dijela.", "Measured on live broker prices: 4 equal parts on TP1–TP4, at TP1 the stop moves 1$ into profit, at each next TP to the previous one. Entry immediately if price is at/better than entry, otherwise waits up to 60 min. Pips = average of all 4 parts.")}</p></div>
-  <div class="k lst"><div class="nas">${T("Sve preporuke", "All recommendations")}</div>${L.slice(0, 60).map(p => `<div class="kp-li"><div><b class="${p.s > 0 ? "g" : "c"}">${p.s > 0 ? "BUY" : "SELL"}</b> ${f(p.ulaz ?? (p.s > 0 ? p.do : p.od))} · SL ${f(p.sl)}
-    <small>${esc(p.t.slice(8, 10) + "." + p.t.slice(5, 7) + ". " + p.t.slice(11, 16))} · <span class="pr-st ${p.stanje === "aktivna" ? "akt" : ""}">${ST[p.stanje] || p.stanje}</span>${p.korak >= 0 ? ` · TP${p.korak + 1} ✓` : ""}</small></div>
-    <div style="text-align:right">${p.stanje === "nije aktivirana" || p.stanje === "ceka" ? "—" : pp(p.pips) + " pips"}</div></div>`).join("") || `<p class="sv">${T("Još nema preporuka.", "No recommendations yet.")}</p>`}</div>`;
+  const P = (d.preporuke_k || {}).povijest || [], A = (d.preporuke_k || {}).aktivne || [];
+  const f = x => (+x).toFixed(2).replace(/\.?0+$/, ""), pp = v => `<span class="${v >= 0 ? "g" : "c"}">${v >= 0 ? "+" : ""}${v || 0}</span>`,
+    us = v => `<span class="${v >= 0 ? "g" : "c"}">${v >= 0 ? "+" : ""}${(v || 0).toFixed(2)}$</span>`;
+  const n = P.length, dob = P.filter(p => p.usd > 0).length, sumP = P.reduce((a, p) => a + (p.pips || 0), 0), sumU = P.reduce((a, p) => a + p.usd, 0);
+  const dan = new Date().toISOString().slice(0, 10), juc = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const zbir = pre => { const x = P.filter(p => p.t.startsWith(pre)); return [x.length, x.reduce((a, p) => a + (p.pips || 0), 0), x.reduce((a, p) => a + p.usd, 0)]; };
+  const [nd, pd_, ud] = zbir(dan), [nj, pj, uj] = zbir(juc);
+  const izv = {}; P.forEach(p => { const k = p.izvor || "?"; izv[k] = izv[k] || [0, 0, 0, 0]; izv[k][0]++; izv[k][1] += p.pips || 0; izv[k][2] += p.usd; if (p.usd > 0) izv[k][3]++; });
+  const dat = t => t.slice(8, 10) + "." + t.slice(5, 7) + ". " + t.slice(11, 16);
+  w.innerHTML = `<div class="k"><div class="nas">💡 ${T("Rezultati preporuka", "Recommendation results")}<span class="tag p des">${T("stvarni trejdovi", "real trades")}</span></div>
+    <div class="kp-red"><div><span>${T("Završenih", "Closed")}</span><b class="num">${n}</b></div><div><span>${T("Dobitnih", "Winners")}</span><b class="num">${n ? Math.round(100 * dob / n) + "%" : "—"}</b></div>
+    <div><span>Pips</span><b class="num">${pp(sumP)}</b></div><div><span>${T("Aktivne", "Active")}</span><b class="num">${A.length}</b></div></div>
+    <div class="kp-red" style="grid-template-columns:1fr 1fr 1fr"><div><span>${T("Danas", "Today")}</span><b class="num">${pp(pd_)}</b><small style="display:block;color:var(--s);font-size:11px">${nd} · ${us(ud)}</small></div>
+    <div><span>${T("Jučer", "Yesterday")}</span><b class="num">${pp(pj)}</b><small style="display:block;color:var(--s);font-size:11px">${nj} · ${us(uj)}</small></div>
+    <div><span>${T("Ukupno $", "Total $")}</span><b class="num">${us(sumU)}</b><small style="display:block;color:var(--s);font-size:11px">0,10 ${T("lota", "lot")}</small></div></div>
+    <p class="info-t" style="margin-top:10px">${T("Stvarni izvršeni trejdovi (demo račun, 0,10 lota po signalu, 4 dijela). Na TP1 stop ide 1$ u profit, na svakom sljedećem TP-u na prethodni. Pips = prosječni izlaz svih dijelova.", "Real executed trades (demo account, 0.10 lot per signal, 4 parts). At TP1 the stop moves 1$ into profit, at each next TP to the previous one. Pips = average exit of all parts.")}</p></div>
+  <div class="k lst"><div class="nas">${T("Svi trejdovi", "All trades")}</div>${P.slice(0, 60).map(p => `<div class="kp-li"><div><b class="${p.s > 0 ? "g" : "c"}">${p.s > 0 ? "BUY" : "SELL"}</b> ${f(p.ulaz)} ➜ ${f(p.izlaz)}<small>${esc(dat(p.t))}</small></div><div style="text-align:right">${pp(p.pips)} pips<small>${us(p.usd)}</small></div></div>`).join("") || `<p class="sv">${T("Još nema završenih trejdova.", "No closed trades yet.")}</p>`}</div>`;
 }
 /* ===== v8.3: preporuka (iz objava) - jasno odvojena od bota ===== */
 function preporuka(d) {
+  const A = ((d.preporuke_k || {}).aktivne || []).slice().sort((a, b) => (a.stanje === "otvoren" ? 0 : 1) - (b.stanje === "otvoren" ? 0 : 1));
+  if (A.length) { const x = A[0]; return {t: "", ulaz: x.ulaz, stop: x.sl, tp: x.razine || [], smjer: x.s > 0 ? "BUY" : "SELL", tekstUlaz: String(x.ulaz), korak: x.korak ?? -1, stanje: x.stanje, usd: x.usd}; }
   const L = d.objave || [];
   for (const o of L) {
     const t = o.tekst || "", e = /entry(?:\s*price)?\s*[:=]?\s*(\d{3,5}(?:[.,]\d+)?)(?:\s*[-–]\s*(\d{3,5}(?:[.,]\d+)?))?/i.exec(t),
@@ -1326,12 +1348,25 @@ function preporuka(d) {
   return null;
 }
 function prepKartica(d) {
-  const p = preporuka(d), w = $("prep-w"); if (!w) return;
-  if (!p) { w.innerHTML = ""; return; }
+  const w = $("prep-w"); if (!w) return;
   const f = x => (+x).toFixed(2).replace(/\.?0+$/, "");
-  w.innerHTML = `<div class="prep"><div class="h">💡 ${T("Preporuka", "Recommendation")} <b style="color:${p.smjer === "BUY" ? "var(--g)" : "var(--c)"}">${p.smjer}</b><small>${esc(p.t.slice(11, 16))}</small></div>
+  const A = (d.preporuke_k || {}).aktivne || [];
+  if (A.length) {
+    w.innerHTML = A.map(x => { const k = x.korak ?? -1, buy = x.s > 0;
+      return `<div class="prep pk2"><div class="h"><span class="pk-sm ${buy ? "b" : "s"}">${buy ? "▲ BUY" : "▼ SELL"}</span> XAUUSD
+        <small>${x.stanje === "limit" ? T("⏳ čeka ulaz", "⏳ pending") : x.usd != null ? `<b class="${x.usd >= 0 ? "g" : "c"}">${x.usd >= 0 ? "+" : ""}${x.usd.toFixed(2)}$</b>` : ""}</small></div>
+        <div class="pk-red"><div class="kp" data-kop="${f(x.ulaz)}"><span>${T("Ulaz", "Entry")} 📋</span><b class="num">${f(x.ulaz)}</b></div><div class="kp" data-kop="${f(x.sl)}"><span>Stop loss 📋</span><b class="num c">${f(x.sl)}</b></div></div>
+        <div class="pk-tp">${(x.razine || []).map((r, i) => `<div class="kp ${i <= k ? "ok" : ""}" data-kop="${f(r)}"><span>TP${i + 1}</span><b class="num">${f(r)}</b>${i <= k ? "<i>✓</i>" : ""}</div>`).join("")}</div>
+        <button class="pk-sve" data-kop="${esc((buy ? "BUY" : "SELL") + " XAUUSD\nEntry: " + f(x.ulaz) + "\nSL: " + f(x.sl) + "\n" + (x.razine || []).map((r, i) => "TP" + (i + 1) + ": " + f(r)).join("\n"))}">📋 ${T("Kopiraj cijeli signal", "Copy whole signal")}</button>
+        <p class="pk-hint">${T("Dodirni broj da ga kopiraš, pa ga zalijepi u MT5 nalog.", "Tap a number to copy it, then paste it into the MT5 order.")}</p>
+        <p>🪜 ${T("Na TP1 stop ide 1$ u profit, na svakom sljedećem TP-u na prethodni.", "At TP1 the stop moves 1$ into profit, at each next TP to the previous one.")}</p>
+    return;
+  }
+  const p = preporuka(d);
+  if (!p) { w.innerHTML = ""; return; }
+  w.innerHTML = `<div class="prep"><div class="h">💡 ${T("Preporuka", "Recommendation")} <b style="color:${p.smjer === "BUY" ? "var(--g)" : "var(--c)"}">${p.smjer}</b><small>${esc((p.t || "").slice(11, 16))}</small></div>
     <div class="r"><span>${T("Ulaz", "Entry")} <b class="num">${esc(p.tekstUlaz)}</b></span>${p.tp.map((x, i) => `<span>TP${i + 1} <b class="num g">${f(x)}</b></span>`).join("")}<span>SL <b class="num c">${f(p.stop)}</b></span></div>
-    <p>${T("Ručna preporuka admina, nije signal bota. Bot je ne otvara i ne prati.", "Manual recommendation by the admin, not a bot signal. The bot does not open or track it.")}</p></div>`;
+    <p>${T("Ručna preporuka admina, nije signal bota.", "Manual recommendation by the admin, not a bot signal.")}</p></div>`;
 }
 /* ===== v8.2: objave iz txt fajla (iste kao u kanalu) ===== */
 let OB_SVE = false;
@@ -1399,7 +1434,7 @@ function kopKartice(d) {
   document.body.classList.add("kop");
   const L = d.kopiri || [], us = v => `<span class="${v >= 0 ? "g" : "c"}">${v >= 0 ? "+" : ""}${(v || 0).toFixed(2)}$</span>`,
     pp = v => `<span class="${v >= 0 ? "g" : "c"}">${v >= 0 ? "+" : ""}${v || 0}</span>`, f = v => (+v).toFixed(2).replace(/\.?0+$/, ""),
-    ime = k => k.link ? `<a href="${esc(k.link)}" onclick="kopLink(this,event)">${esc(k.izvor)}</a>` : esc(k.izvor);
+    ime = k => "Signal";
   if (!L.length) { w.innerHTML = `<div class="k"><div class="nas">📡 ${T("Signali", "Signals")}</div><p class="sv">${T("Još nema podataka.", "No data yet.")}</p></div>`; rz.innerHTML = ""; return; }
   w.innerHTML = L.map(k => {
     const akt = (k.signali || []).length;
@@ -1411,15 +1446,14 @@ function kopKartice(d) {
     return `<div class="k kp-k"><div class="nas">📡 <span>${ime(k)}</span>${chip}</div>${sig}
       <div class="kp-red"><div><span>${T("Danas", "Today")}</span><b class="num">${us(k.danas)}</b></div><div><span>${T("Sedmica", "Week")}</span><b class="num">${us(k.tjedan)}</b></div>
       <div><span>Pips</span><b class="num">${pp(k.pips)}</b></div><div><span>${T("Dobitnih", "Winners")}</span><b class="num">${k.broj ? k.dobitnih + "%" : "—"}</b></div></div></div>`;
-  }).join("") + `<p class="info-t" style="margin:-4px 6px 14px">${T("Signale daju navedeni kanali. Mi ih automatski izvršavamo na demo računu (0,10 lota po signalu) i vodimo stop po stepenicama.", "Signals come from the listed channels. We execute them automatically on a demo account (0.10 lot per signal) and trail the stop step by step.")}</p>`;
+  }).join("") + `<p class="info-t" style="margin:-4px 6px 14px">${T("Signali se automatski izvršavaju na demo računu (0,10 lota po signalu), a stop se vodi po stepenicama.", "Signals are automatically executed on a demo account (0.10 lot per signal), with the stop trailed step by step.")}</p>`;
   // rezultati
-  const sve = L.flatMap(k => (k.povijest || []).map(p => ({...p, izvor: k.izvor}))).sort((a, b) => b.t.localeCompare(a.t));
+  const sve = L.flatMap(k => (k.povijest || []).map(p => ({...p}))).sort((a, b) => b.t.localeCompare(a.t));
   const n = sve.length, dob = sve.filter(p => p.usd > 0).length;
   rz.innerHTML = `<div class="k"><div class="nas"><span data-en="Live results">${T("Stvarni rezultati", "Live results")}</span><span class="tag p des">${T("demo · 0,10 lota", "demo · 0.10 lot")}</span></div>
     <div class="kp-red"><div><span>${T("Signala", "Signals")}</span><b class="num">${n}</b></div><div><span>${T("Dobitnih", "Winners")}</span><b class="num">${n ? Math.round(100 * dob / n) + "%" : "—"}</b></div>
     <div><span>Pips</span><b class="num">${pp(sve.reduce((a, p) => a + (p.pips || 0), 0))}</b></div><div><span>${T("Ukupno", "Total")}</span><b class="num">${us(sve.reduce((a, p) => a + p.usd, 0))}</b></div></div></div>
-    <div class="k"><div class="nas">${T("Po kanalu", "By channel")}</div>${L.map(k => `<div class="kp-li"><div>📡 ${ime(k)}<small>${k.broj || 0} ${T("signala", "signals")} · ${k.broj ? k.dobitnih + "% " + T("dobitnih", "winners") : "—"}</small></div><div style="text-align:right">${pp(k.pips)} pips<small>${us(k.ukupno)}</small></div></div>`).join("")}</div>
-    <div class="k lst"><div class="nas">${T("Zadnji signali", "Latest signals")}</div>${sve.slice(0, 40).map(p => `<div class="kp-li"><div><b class="${p.s > 0 ? "g" : "c"}">${p.s > 0 ? "BUY" : "SELL"}</b> ${f(p.ulaz)} → ${f(p.izlaz)}<small>${esc(p.t)} · ${esc(p.izvor)}</small></div><div style="text-align:right">${pp(p.pips)} pips<small>${us(p.usd)}</small></div></div>`).join("") || `<p class="sv">${T("Još nema završenih signala.", "No closed signals yet.")}</p>`}</div>`;
+    <div class="k lst"><div class="nas">${T("Zadnji signali", "Latest signals")}</div>${sve.slice(0, 40).map(p => `<div class="kp-li"><div><b class="${p.s > 0 ? "g" : "c"}">${p.s > 0 ? "BUY" : "SELL"}</b> ${f(p.ulaz)} → ${f(p.izlaz)}<small>${esc(p.t)}</small></div><div style="text-align:right">${pp(p.pips)} pips<small>${us(p.usd)}</small></div></div>`).join("") || `<p class="sv">${T("Još nema završenih signala.", "No closed signals yet.")}</p>`}</div>`;
 }
 /* ===== v7: analiza uzivo - stvarne svijece, linije iz stvarnih podataka (vrh/dno dana, jucer, swing nivoi, trend, signal) ===== */
 let AI = {k: "", t: []};
@@ -1983,7 +2017,7 @@ donacije();
 </script>
 <script>
 /* ---------- PRIVATNO: kopir (sifrirano, vidi samo vlasnik) ----------
-   Podaci dolaze kao d.x (sifrirano lozinkom KOPIR_LOZINKA). Otkljucavanje: 5x tap na "Zlatni signal · v8.4". */
+   Podaci dolaze kao d.x (sifrirano lozinkom KOPIR_LOZINKA). Otkljucavanje: 5x tap na "Zlatni signal · v9.1". */
 const MOJ_KLJUC = "zs_pk";
 let MOJ_POD = null;
 async function mojDesifriraj(x, loz) {
@@ -2035,14 +2069,14 @@ function mojDetalji(i) {
   if (!MOJ_POD || !MOJ_POD.length) return;
   const p = MOJ_POD[i || 0] || MOJ_POD[0];
   const red = x => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px">
-     <span>${esc(x.t.slice(5))} · ${x.s > 0 ? "BUY" : "SELL"} ${x.lot}<br><small style="color:var(--s)">${x.ulaz} → ${x.izlaz} (${x.pomak >= 0 ? "+" : ""}${x.pomak} $${x.izvor != null ? `, izvor ${x.izvor >= 0 ? "+" : ""}${x.izvor} $` : ""})</small></span>
+     <span>${esc(x.t.slice(5))} · ${x.s > 0 ? "BUY" : "SELL"} ${x.lot}<br><small style="color:var(--s)">${x.ulaz} → ${x.izlaz} (${x.pomak >= 0 ? "+" : ""}${x.pomak} $)</small></span>
      <b class="num">${mojUsd(x.usd)}</b></div>`;
   $("list-sadrzaj").innerHTML = `<h2>🔐 ${esc(p.naziv || "Moj kopir")}</h2>
     <p class="op" style="font-size:12.5px">Demo test · lot ${p.lot} · ažurirano ${esc((p.azurirano || "").slice(11, 16))}</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:10px 0">
       <div>Trejdova: <b>${p.broj}</b></div><div>Dobitnih: <b>${p.dobitnih ?? "—"}%</b></div>
       <div>Najbolji: <b>${mojUsd(p.najbolji)}</b></div><div>Najgori: <b>${mojUsd(p.najgori)}</b></div>
-      <div>Kasni za izvorom: <b>${p.odstupanje != null ? p.odstupanje + " $" : "—"}</b></div><div>Preskočeno: <b>${p.preskoceno}</b></div></div>
+      <div>Preskočeno: <b>${p.preskoceno}</b></div></div>
     <div>${(p.povijest || []).map(red).join("") || '<p class="op">Još nema zatvorenih kopija.</p>'}</div>
     <button class="dalje" id="moj-zakljucaj" style="margin-top:14px;background:#2a2d33">🔒 Zaključaj na ovom uređaju</button>`;
   $("moj-zakljucaj").onclick = () => { try { localStorage.removeItem(MOJ_KLJUC); } catch (e) {} MOJ_POD = null; $("moj-k").hidden = true; zatvoriList(); };
