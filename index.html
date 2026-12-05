@@ -1359,7 +1359,7 @@ function prepKartica(d) {
         <div class="pk-tp">${(x.razine || []).map((r, i) => `<div class="kp ${i <= k ? "ok" : ""}" data-kop="${f(r)}"><span>TP${i + 1}</span><b class="num">${f(r)}</b>${i <= k ? "<i>✓</i>" : ""}</div>`).join("")}</div>
         <button class="pk-sve" data-kop="${esc((buy ? "BUY" : "SELL") + " XAUUSD\nEntry: " + f(x.ulaz) + "\nSL: " + f(x.sl) + "\n" + (x.razine || []).map((r, i) => "TP" + (i + 1) + ": " + f(r)).join("\n"))}">📋 ${T("Kopiraj cijeli signal", "Copy whole signal")}</button>
         <p class="pk-hint">${T("Dodirni broj da ga kopiraš, pa ga zalijepi u MT5 nalog.", "Tap a number to copy it, then paste it into the MT5 order.")}</p>
-        <p>🪜 ${T("Na TP1 stop ide 1$ u profit, na svakom sljedećem TP-u na prethodni.", "At TP1 the stop moves 1$ into profit, at each next TP to the previous one.")}</p>
+        <p>🪜 ${T("Na TP1 stop ide 1$ u profit, na svakom sljedećem TP-u na prethodni.", "At TP1 the stop moves 1$ into profit, at each next TP to the previous one.")}</p></div>`; }).join("");
     return;
   }
   const p = preporuka(d);
