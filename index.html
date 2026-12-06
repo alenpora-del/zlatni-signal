@@ -1878,6 +1878,12 @@ async function proOsvjezi(d) {
   if (!zak) return;
   $("an-poziv").onclick = () => { const u = d.bot ? `https://t.me/${d.bot}?start=poziv` : null; if (!u) return; haptic("light"); if (tg) tg.openTelegramLink(u); else open(u, "_blank"); };
   const sif = proSif();
+  if (!d.pro && mojLoz()) {            // vlasnik: nema jos PRO podataka (stari analizator/objavljivac)
+    zak.hidden = true; pv.hidden = false;
+    pv.innerHTML = `<div class="k" style="text-align:center"><div style="font-size:34px">⏳</div><b>${T("Čekam podatke analizatora", "Waiting for analyser data")}</b>
+      <p class="sv" style="font-size:13px;line-height:1.5">${T("Pokreni novi analizator (v2.4) i objavljivač iz paketa V10.3 – podaci stižu za 1–2 min.", "Start the new analyser (v2.4) and publisher from the V10.3 package – data arrives in 1–2 min.")}</p></div>`;
+    return;
+  }
   if (!d.pro || !sif) { zak.hidden = false; pv.hidden = true; return; }
   try {
     if (!PRO_K || PRO_SIF !== sif) { PRO_K = await proKljuc(d.pro, sif); PRO_SIF = sif; }
