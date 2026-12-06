@@ -683,14 +683,14 @@
       <svg class="graf" id="rc-graf" viewBox="0 0 320 56" preserveAspectRatio="none" style="height:56px;margin-top:8px"></svg>
     </div>
     <div class="tri3 tri4">
-      <div class="k mini3"><svg class="ikonica" viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="#0d3b23" stroke="#20D879" stroke-width="2"/><path d="M11 16l4 4 7-8" stroke="#7CFFB2" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><span data-en="Daily risk">Dnevni rizik</span></span><b class="num" id="tl-riz">—</b><small id="tl-riz2"></small></div>
+      <div class="k mini3"><svg class="ikonica" viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z" fill="#0d3b23" stroke="#20D879" stroke-width="2"/><path d="M11 16l4 4 7-8" stroke="#7CFFB2" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><span data-en="Our lot">Naš lot</span></span><b class="num" id="tl-riz">—</b><small id="tl-riz2"></small></div>
       <div class="k mini3"><svg class="ikonica" viewBox="0 0 32 32"><rect x="5" y="17" width="6" height="10" rx="1.5" fill="#D6A638"/><rect x="13" y="11" width="6" height="16" rx="1.5" fill="#FFD978"/><rect x="21" y="5" width="6" height="22" rx="1.5" fill="#D6A638"/></svg><span><span data-en="Trades today">Trejdovi danas</span></span><b class="num" id="tl-tr">—</b><small data-en="no daily limit">bez limita</small></div>
       <div class="k mini3"><svg class="ikonica" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#D6A638" stroke-width="2.4"/><path d="M16 9v7l5 3" stroke="#FFD978" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><span data-en="Session">Sesija</span></span><b id="tl-ses">—</b><small id="tl-ses2"></small></div>
       <div class="k mini3"><svg class="ikonica" viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="#D6A638" stroke-width="2.2"/><path d="M5 13h22M11 4v6M21 4v6" stroke="#D6A638" stroke-width="2.2"/><g fill="#FFD978"><rect x="9" y="16" width="3" height="3"/><rect x="15" y="16" width="3" height="3"/><rect x="21" y="16" width="3" height="3"/><rect x="9" y="21" width="3" height="3"/><rect x="15" y="21" width="3" height="3"/></g></svg><span><span data-en="Next news">Vijest</span></span><b id="tl-vij">—</b><small id="tl-vij2"></small></div>
     </div>
     <div class="k zatv-k" id="k-zatv" style="display:none"><div class="ik">ℹ️</div><div style="flex:1;min-width:0"><b id="zv-n"></b><p id="zv-p"></p></div><div class="poluge">🪙</div></div>
     <div class="k"><div class="tri">
-      <div class="mini"><span data-en="Main signal today">Glavni signal danas</span><b class="num" id="t-sig">—</b></div>
+      <div class="mini"><span data-en="Signal today">Signal danas</span><b class="num" id="t-sig">—</b></div>
       <div class="mini"><span data-en="Result today">Rezultat danas</span><b class="num" id="t-rdan">—</b></div>
       <div class="mini"><span id="t-sat-n" data-en="Entries possible for">Ulaz moguć još</span><b class="num" id="t-sat">—</b></div>
     </div><div id="t-vij" hidden></div><div id="t-vij2" hidden></div></div>
@@ -748,6 +748,7 @@
       <button class="gumb pl" id="an-otk" data-en="🔓 Unlock">🔓 Otključaj</button>
       <div class="upoz" style="margin-top:14px;text-align:left" data-en="🎁 <b>How do I get the code?</b> Invite 10 new people to our bot with your personal link – the bot sends you the code automatically. The code works only on your Telegram account.">🎁 <b>Kako dobiti šifru?</b> Pozovi 10 novih ljudi u našeg bota svojim linkom – bot ti šifru pošalje automatski. Šifra radi samo na tvom Telegram računu.</div>
       <button class="gumb sek" id="an-poziv" style="margin-top:10px" data-en="👥 Get my invite link">👥 Uzmi svoj link za poziv</button>
+      <div id="an-link" hidden style="margin-top:12px"></div>
     </div>
     <div id="an-pro" hidden></div>
     <div id="moj-k" hidden></div>
@@ -812,7 +813,8 @@
         <div class="mini"><span data-en="Win : loss">Dobit : gubitak</span><b class="num" id="s-wl">—</b></div>
       </div>
       <svg class="graf" id="graf" viewBox="0 0 320 150" preserveAspectRatio="none" style="height:150px;margin-top:12px"></svg>
-      <p class="info-t" data-en="Equity curve in R · 1R = the distance from entry to stop-loss on each signal. Bot trades a fixed 0.01 lot ($1 per $1 price move), so 1R is usually $5–15. Results are in R so they don't depend on account size.">Krivulja kapitala u R · 1R = udaljenost od ulaza do stop-lossa na svakom signalu. Bot trejda fiksno 0,01 lota (1$ po 1$ pomaka cijene), pa je 1R obično 5–15$. Rezultati su u R da ne ovise o veličini računa.</p></div>
+      <p class="info-t" id="r-od" style="color:var(--t)"></p>
+      <p class="info-t" id="r-info" data-en="Equity curve in R · 1R = the distance from entry to stop-loss on each signal. Bot trades a fixed 0.01 lot ($1 per $1 price move), so 1R is usually $5–15. Results are in R so they don't depend on account size.">Krivulja kapitala u R · 1R = udaljenost od ulaza do stop-lossa na svakom signalu. Bot trejda fiksno 0,01 lota (1$ po 1$ pomaka cijene), pa je 1R obično 5–15$. Rezultati su u R da ne ovise o veličini računa.</p></div>
     <div class="k"><div class="kal-h"><button id="kal-l">‹</button><b id="kal-nas"></b><button id="kal-d">›</button></div>
       <div class="kal" id="kal"></div>
       <div class="leg"><span><i style="background:var(--g)"></i><span data-en="profit">profit</span></span><span><i style="background:var(--r)"></i><span data-en="loss">gubitak</span></span>
@@ -859,41 +861,39 @@
       <details><summary data-en="How does a BUY signal work?">Kako radi BUY signal?</summary><p data-en="You buy gold at the entry price and expect it to rise. The stop-loss is below the entry (where you exit if it's wrong), the target above. Profit = target − entry.">Kupuješ zlato po cijeni ulaza i očekuješ rast. Stop-loss je ispod ulaza (tu izlaziš ako je procjena kriva), cilj iznad. Dobit = cilj − ulaz.</p></details>
       <details><summary data-en="How does a SELL signal work?">Kako radi SELL signal?</summary><p data-en="You sell gold and expect it to fall. The stop is above the entry, the target below. In MT5 just press Sell – you don't need to own gold.">Prodaješ zlato i očekuješ pad. Stop je iznad ulaza, cilj ispod. U MT5 samo pritisneš Sell – ne trebaš posjedovati zlato.</p></details>
       <details><summary data-en="What is a stop-loss?">Što je stop-loss?</summary><p data-en="An automatic exit that limits your loss. Every trade must have one – without it one bad day can wipe out months of gains.">Automatski izlaz koji ograničava gubitak. Svaki trejd ga mora imati – bez njega jedan loš dan pojede mjesece zarade.</p></details>
-      <details><summary data-en="What does 1R mean?">Što znači 1R?</summary><p data-en="1R is the amount you risk on one signal. If you risk $10: +2R = +$20, −1R = −$10. That way results apply to every account size.">1R je iznos koji riskiraš na jednom signalu. Ako riskiraš 10$: +2R = +20$, −1R = −10$. Tako rezultati vrijede za svaku veličinu računa.</p></details>
+      <details><summary data-en="What is a pip?">Što je pip?</summary><p data-en="On gold 1 pip = $0.10 of price movement. At 0.01 lot: 10 pips = $1, 100 pips = $10. Results are shown in pips so they apply to any account size.">Kod zlata 1 pip = 0,10$ pomaka cijene. Na 0,01 lota: 10 pips = 1$, 100 pips = 10$. Rezultate prikazujemo u pipsima jer vrijede za svaku veličinu računa.</p></details>
       <details><summary data-en="What is the stepped stop (🔒)?">Što je stepenasti stop (🔒)?</summary><p data-en="When the trade reaches TP1, the stop moves halfway between entry and TP1 – part of the profit is locked and the trade can no longer end in a loss. At TP2 the stop moves to TP1, and the last TP closes the trade. Every move is announced in the channel.">Kad trejd dođe do TP1, stop se pomakne na pola puta između ulaza i TP1 – dio profita je zaključan i trejd više ne može u minus. Na TP2 stop ide na TP1, a zadnji TP zatvara trejd. Svaki pomak javljamo u kanalu.</p></details>
+      <details><summary data-en="What is a LIMIT signal (⏳)?">Što je LIMIT signal (⏳)?</summary><p data-en="When price is not at the entry yet, we post a BUY LIMIT or SELL LIMIT. In MT5: Trade → + → Buy/Sell Limit → entry price → SL and TP → Place. When price reaches the entry we post “Trade in progress”.">Kad cijena još nije na ulazu, objavimo BUY LIMIT ili SELL LIMIT. U MT5: Trade → + → Buy/Sell Limit → cijena ulaza → SL i TP → Place. Kad cijena dođe do ulaza, javimo „Trejd u toku”.</p></details>
       <details><summary data-en="Where do the signals come from?">Odakle dolaze signali?</summary><p data-en="Every signal is selected by our analyser from tracked signal sources and only goes out if it passes its tests on real prices. The details of the strategy are not public.">Svaki signal je odabir našeg analizatora iz praćenih izvora signala i izlazi samo ako prođe njegove testove na stvarnim cijenama. Detalji strategije nisu javni.</p></details>
       
-      <details><summary data-en="Why are there days without trading?">Zašto nekad nema trgovanja?</summary><p data-en="A trade opens only when the analyser finds a signal that passes its tests. If there is none, there is no trade – that protects the account.">Trejd se otvara samo kad analizator nađe signal koji prođe njegove testove. Ako ga nema, nema trejda – to čuva račun.</p></details>
-      <details><summary data-en="How do I read the statistics?">Kako čitati statistiku?</summary><p data-en="Look at months, not days. Win rate alone means nothing – what matters is total R and the biggest drawdown. Live results and the historical test are always shown separately.">Gledaj mjesece, ne dane. Postotak dobitnih sam ništa ne znači – važni su ukupni R i najveći pad. Stvarni rezultati i povijesni test uvijek su prikazani odvojeno.</p></details>
-      <details><summary data-en="I'm late – can I still enter?">Zakasnio sam – mogu li ući?</summary><p data-en="Our test: entering up to ~15 min late with the SAME stop and target costs very little. 15–30 min late is worse, after 30 min skip it. The signal card shows the status live.">Naš test: ulaz do ~15 min kasnije s ISTIM stopom i ciljem košta vrlo malo. 15–30 min kasnije je lošije, a poslije 30 min preskoči. Kartica signala pokazuje status uživo.</p></details>
+      <details><summary data-en="Why is there sometimes no trading?">Zašto nekad nema trgovanja?</summary><p data-en="A trade opens only when the analyser finds a signal that passes its tests. Sometimes several times a day, sometimes not at all – no good signal, no trade. That protects the account.">Trejd se otvara samo kad analizator nađe signal koji prođe njegove testove. Nekad je to nekoliko puta dnevno, nekad nijednom – bez dobrog signala nema trejda, to čuva račun.</p></details>
+      <details><summary data-en="How to read the statistics?">Kako čitati statistiku?</summary><p data-en="Look at weeks and months, not single trades. Win rate alone means little – total pips, profit factor and the biggest drawdown matter. Real trades and the analyser test are shown separately.">Gledaj sedmice i mjesece, ne pojedinačne trejdove. Postotak dobitnih sam ništa ne znači – važni su ukupni pipsi, profit factor i najveći pad. Stvarni trejdovi i test analizatora prikazani su odvojeno.</p></details>
+      <details><summary data-en="I am late – can I still enter?">Zakasnio sam – mogu li ući?</summary><p data-en="If price is still near the entry and has not passed TP1, you can enter with the same SL and TP. If it already passed TP1 or is near the SL – skip it. For LIMIT signals place the order right away: it opens by itself when price reaches the entry (valid 45 min).">Ako je cijena još blizu ulaza i nije prošla TP1, možeš ući s istim SL i TP. Ako je već prošla TP1 ili je blizu SL-a – preskoči. Kod LIMIT signala nalog postavi odmah: sam se otvori kad cijena dođe do ulaza (vrijedi 45 min).</p></details>
     </div>
     <div class="k"><div class="nas" data-en="🧭 Guidelines">🧭 Smjernice</div>
       <div class="korak"><div class="br">1</div><p data-en="<b>Max 1–2% per signal</b> – Then even 10 losses in a row won't ruin you."><b>Najviše 1–2% po signalu</b> – Tako ni 10 gubitaka zaredom ne uništi račun.</p></div>
       <div class="korak"><div class="br">2</div><p data-en="<b>Always a stop-loss</b> – Without it, one bad day can wipe out months of gains."><b>Uvijek stop-loss</b> – Bez stopa jedan loš dan pojede mjesece zarade.</p></div>
-      <div class="korak"><div class="br">3</div><p data-en="<b>Lot from the calculator</b> – Don't guess your lot – use the Risk screen."><b>Lot iz kalkulatora</b> – Ne biraj lot 'od oka' – koristi ekran Rizik.</p></div>
+      <div class="korak"><div class="br">3</div><p data-en="<b>Start with 0.01 lot</b> – That is what we trade. Up to ~$500 on the account, don't go above 0.01 (or use a cent account)."><b>Počni s 0,01 lota</b> – Toliko i mi trejdamo. Do ~500$ na računu ne idi preko 0,01 (ili koristi cent račun).</p></div>
       <div class="korak"><div class="br">4</div><p data-en="<b>Losing streaks are normal</b> – Never raise your lot to 'win it back'."><b>Nizovi gubitaka su normalni</b> – Ne povećavaj lot da 'vratiš' gubitak.</p></div>
       <div class="korak"><div class="br">5</div><p data-en="<b>Start on demo or cent</b> – Follow signals 2–4 weeks without real money."><b>Prvo demo ili cent račun</b> – 2–4 tjedna prati signale bez pravog novca.</p></div>
     </div>
     <div class="k"><div class="nas" data-en="FAQ">Česta pitanja</div>
-      <details><summary data-en="Does the bot trade with my money?">Trguje li bot mojim novcem?</summary><p data-en="No. The bot trades only on the project's own demo account and publishes what it does. You decide whether to copy a signal on your own account – nobody has access to your money or your account.">Ne. Bot trguje samo na demo računu projekta i objavljuje što radi. Ti odlučuješ hoćeš li signal prenijeti na svoj račun – nitko nema pristup tvom novcu ni računu.</p></details>
+      <details><summary data-en="Does the bot trade my money?">Trguje li bot mojim novcem?</summary><p data-en="No. The bot trades only on the project account (0.01 lot) and posts every trade. You decide whether to copy a signal to your account – nobody has access to your money or account.">Ne. Bot trguje samo na računu projekta (0,01 lota) i objavljuje svaki trejd. Ti odlučuješ hoćeš li signal prenijeti na svoj račun – nitko nema pristup tvom novcu ni računu.</p></details>
       <details><summary data-en="What do I need to start?">Što mi treba za početak?</summary><p data-en="A trading platform (e.g. MetaTrader 5) with any broker that offers XAU/USD, this app and the channel with notifications on. Start on a demo or cent account.">Platforma za trgovanje (npr. MetaTrader 5) kod bilo kojeg brokera s XAU/USD, ova aplikacija i kanal s uključenim obavijestima. Počni na demo ili cent računu.</p></details>
       <details><summary data-en="Is there a guarantee of profit?">Postoji li garancija zarade?</summary><p data-en="No – and anyone who promises one is not being honest. We show every result, losses included, so you can judge for yourself over months.">Ne – i tko god je obećava, nije iskren. Mi pokazujemo svaki rezultat, i gubitke, da možeš sam procijeniti kroz mjesece.</p></details>
       <details><summary data-en="Why is it free?">Zašto je besplatno?</summary><p data-en="The goal is to help people trade with a clear plan and sensible risk – not to sell signals. There will never be a paid or VIP version. The project is kept alive by voluntary donations.">Cilj je pomoći ljudima da trguju s jasnim planom i razumnim rizikom – a ne prodavati signale. Plaćene ili VIP verzije nikad neće biti. Projekt održavaju dobrovoljne donacije.</p></details>
-      <details><summary data-en="How many signals will I get?">Koliko signala dobijem?</summary><p data-en="At most one main signal per day – on average about 11 a month. Plus up to 2 optional extra ideas (💎). A signal can come at night or early in the morning too.">Najviše jedan glavni signal dnevno – u prosjeku oko 11 mjesečno. Uz to do 2 opcione dodatne preporuke (💎). Signal može doći i noću ili rano ujutro.</p></details>
-      <details><summary data-en="What are extra ideas (💎)?">Što su dodatne preporuke (💎)?</summary><p data-en="Up to 2 optional ideas per day, separate from the main signal: a limit entry with stop, target (1:2) and a time limit. If the price does not reach the entry, or hits the stop first, the idea is cancelled and not counted. Separate statistics.">Najviše 2 opcione ideje dnevno, odvojene od glavnog signala: ulaz limitom, stop, cilj (1:2) i rok važenja. Ako cijena ne dođe do ulaza ili prvo dotakne stop, ideja se poništava i ne računa. Zasebna statistika.</p></details>
-      <details><summary data-en="How much can you make?">Koliko se dobiva?</summary><p data-en="In the historical test about 6 in 10 signals ended in profit (with the stepped stop), but losing streaks of 5–8 and losing weeks are normal. All real results are on the Results screen – nothing is deleted.">U povijesnom testu oko 6 od 10 signala završi u plusu (sa stepenastim stopom), ali nizovi od 5–8 gubitaka i tjedni u minusu su normalni. Svi stvarni rezultati su na ekranu Rezultati – ništa se ne briše.</p></details>
+      <details><summary data-en="How many signals will I get?">Koliko signala dobijem?</summary><p data-en="There is no fixed number – as many as the analyser approves. Some days none, some days several, at most 2 open at the same time. A signal can come at night or early morning, so turn on channel notifications.">Nema fiksnog broja – onoliko koliko analizator odobri. Nekad nijedan, nekad nekoliko dnevno, najviše 2 otvorena istovremeno. Signal može doći i noću ili rano ujutro, zato uključi obavijesti kanala.</p></details>
+      <details><summary data-en="How much can I make?">Koliko se dobiva?</summary><p data-en="We promise no amount. The current analyser test (on data it has not seen) and real results in pips are on the Today and Results screens – losses included. Losing streaks and weeks in the red are normal.">Ne obećavamo iznos. Aktualni test analizatora (na podacima koje nije vidio) i stvarni rezultati u pipsima su na ekranima Danas i Rezultati – i gubici se vide. Nizovi gubitaka i sedmice u minusu su normalni.</p></details>
       <details><summary data-en="Which broker should I use?">Kojeg brokera koristiti?</summary><p data-en="Any regulated broker offering XAU/USD. Prices differ slightly between brokers, so adjust entry and stop to your platform.">Bilo kojeg reguliranog brokera s XAU/USD. Cijene se malo razlikuju između brokera, pa ulaz i stop prilagodi svojoj platformi.</p></details>
       <details><summary data-en="Is this financial advice?">Je li ovo financijski savjet?</summary><p data-en="No. Signals are guidelines – the decision is always yours. Leveraged trading carries high risk – only risk money you can afford to lose.">Nije. Signali su smjernice – odluka je uvijek tvoja. Trgovanje s polugom nosi visok rizik – riskiraj samo novac koji si spreman izgubiti.</p></details>
     </div>
-    <div class="k"><div class="nas" data-en="🚀 Coming soon">🚀 Uskoro</div>
-      <p style="font-size:14px;color:#d4d6db" data-en="As the project grows, new markets will open: <b>silver, indices (US30, NAS100, DAX), oil and crypto</b>. Every new market goes live only after testing – with public results.">Kako se projekt bude razvijao, otvarat ćemo i nova tržišta: <b>srebro, indekse (US30, NAS100, DAX), naftu i kripto</b>. Svako novo tržište ide uživo tek nakon testiranja – s javnim rezultatima.</p></div>
     <div class="k" id="k-don" style="display:none"><div class="nas" data-en="❤️ Support the project">❤️ Podrži projekat</div>
       <p style="font-size:14px;color:#d4d6db" id="don-tekst"></p>
       <button class="dalje" id="don-otvori" data-en="❤️ Donate">❤️ Doniraj</button></div>
   </section>
 </main>
 <footer id="upoz"></footer>
-<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v10.0</div>
+<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v10.4</div>
 <div class="sloj" id="sloj"></div>
 <div class="list" id="list"><div class="rucka"></div><div id="list-sadrzaj"></div></div>
 <div class="toast" id="toast"></div>
@@ -919,6 +919,14 @@ if (!LANG) { const lc = ((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && t
 const T = (bs, en) => LANG === "en" ? en : bs;
 const f2 = x => (x==null||isNaN(x)) ? "—" : Number(x).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
 const sgn = x => (x>0?"+":"") + f2(x);
+// rezultati: u nacinu analizatora u pipsima (0,01 lota), inace u R
+let JED_PIP = false;
+const rvb = x => rv(x).replace(" pips", "");   // broj bez jedinice (za uske plocice)
+const rv = x => JED_PIP ? (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(Math.round(x)).toLocaleString("de-DE") + " pips" : sgn(x) + "R";
+function pripremiJedinice(d) {
+  JED_PIP = !!(d && d.an && (d.povijest || []).length && (d.povijest || []).every(x => x.pips != null));
+  if (JED_PIP) (d.povijest || []).forEach(x => { if (x.R0 == null) { x.R0 = x.R; x.R = x.pips; } });
+}
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const haptic = (v="selection") => { try { if (!tg || !tg.HapticFeedback) return; v==="selection" ? tg.HapticFeedback.selectionChanged() :
   ["success","warning","error"].includes(v) ? tg.HapticFeedback.notificationOccurred(v) : tg.HapticFeedback.impactOccurred(v); } catch(e){} };
@@ -1001,7 +1009,7 @@ document.addEventListener("pointerdown", e => {
   el.style.overflow = el.classList.contains("logo-w") ? "" : "hidden"; el.appendChild(s); setTimeout(() => s.remove(), 700);
 }, {passive: true});
 /* ---------- zajedničko ---------- */
-const STATUS = {aktivan: ["SIGNAL AKTIVAN", "SIGNAL ACTIVE"], iskoristen: ["Glavni signal dana iskorišten", "Today's main signal used"],
+const STATUS = {aktivan: ["SIGNAL AKTIVAN", "SIGNAL ACTIVE"], iskoristen: ["Trejd zatvoren", "Trade closed"],
   prilika: ["Moguća prilika uskoro", "Possible opportunity soon"], analiza: ["Analiziram tržište", "Analysing the market"],
   vikend: ["Vikend - tržište zatvoreno", "Weekend - market closed"], praznik: ["Praznik - tržište zatvoreno", "Holiday - market closed"],
   ugasen: ["Sustav miruje", "System resting"]};
@@ -1062,12 +1070,12 @@ function danas(d, tiho) {
   if (mir) { ik = mir.vrsta === "vikend" ? "🌴" : mir.vrsta === "praznik" ? "📅" : "💤";
     msg = T(`${mir.naziv} – tržište zlata ne radi, pa bot i objave miruju.`, `${mir.naziv} – the gold market is closed, so the bot and posts are resting.`) +
       (mir.doD ? T(` Nastavljamo u ${mir.doD}.`, ` We continue on ${mir.doD}.`) : ""); }
-  else if (s) { ik = "🟢"; msg = T("Glavni signal je aktivan. Pratite upravljanje pozicijom.", "The main signal is active. Follow the position management."); }
+  else if (s) { ik = "🟢"; msg = T("Signal je aktivan. Pratite objave u kanalu – javljamo TP1, TP2 i pomak SL-a.", "The signal is active. Follow the channel – we post TP1, TP2 and SL moves."); }
   else if (rd.faza === "obrazac") { ik = "🎯"; msg = T(`Formira se potencijalni ${rd.smjer} obrazac. Bot provjerava uslove – prati radar.`, `A potential ${rd.smjer} setup is forming. The bot is checking conditions – watch the radar.`); }
   else if (rd.faza === "odbijen") { ik = "🛡"; msg = T(`Signal nije prošao: ${rd.razlog}. Bot traži dalje.`, `Signal rejected: ${rd.razlog_en}. The bot keeps looking.`); }
   else if (t.status_kod === "vikend") { ik = "🌴"; msg = T("Vikend – tržište zlata je zatvoreno. Vidimo se u ponedjeljak.", "Weekend – the gold market is closed. See you on Monday."); }
   else if (t.status_kod === "praznik") { ik = "📅"; msg = T("Praznik – tržište zlata danas ne radi.", "Holiday – the gold market is closed today."); }
-  else if (t.status_kod === "iskoristen") { ik = "✅"; msg = T("Glavni signal dana je iskorišten. Sljedeći sutra.", "Today's main signal is done. Next one tomorrow."); }
+  else if (t.status_kod === "iskoristen") { ik = "✅"; msg = T("Trejd je zatvoren. Analizator i dalje prati tržište – novi signal dolazi kad prođe test.", "Trade closed. The analyser keeps watching – a new signal comes when one passes the test."); }
   else if (p && p.vijesti_danas) { ik = "📰"; msg = T("Danas su važne US vijesti – bot danas ne otvara glavni signal.", "Major US news today – the bot opens no main signal today."); }
   else if (p && p.zivost_pct < 85) { ik = "🌙"; msg = T("Tržište je trenutno mirno. Bot čeka kvalitetnu strukturu.", "The market is quiet right now. The bot waits for a quality setup."); }
   else { msg = T("Bot skenira tržište i čeka kvalitetnu priliku.", "The bot is scanning the market for a quality opportunity."); }
@@ -1170,10 +1178,10 @@ function racunIPlocice(d, mir) {
       <circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="3.5" fill="#fff1c2"/>`; }
   }
   const rp = r && r.rizik_pct;
-  $("tl-riz").textContent = rp ? f2(rp) + "%" : "1–2%";
-  $("tl-riz2").textContent = rp && r ? "≈ " + f2(r.equity * rp / 100) + " " + (r.valuta || "USD") : T("po signalu", "per signal");
+  $("tl-riz").textContent = "0,01";
+  $("tl-riz2").textContent = T("1$ po 1$ pomaka", "$1 per $1 move");
   const dn = t.server_vrijeme.slice(0, 10), n = (d.povijest || []).filter(x => x.otvoren.slice(0, 10) === dn).length + (t.signal ? 1 : 0);
-  $("tl-tr").textContent = `${Math.min(n, 1)} / 1`;
+  $("tl-tr").textContent = `${n}`;
   const [ses, ses2] = mir ? [T("Zatvoreno", "Closed"), ""] : sesija();
   $("tl-ses").textContent = ses; $("tl-ses2").textContent = ses2 || (mir ? "" : T("aktivna", "active"));
   const sl = (d.vijesti || []).filter(v => new Date(v.utc).getTime() > sad() - 5 * 60000).sort((a, b) => a.utc < b.utc ? -1 : 1)[0];
@@ -1293,9 +1301,8 @@ function signalKartica(d, tiho) {
   const kljuc = s.otvoren + s.smjer, novo = sigKljuc && sigKljuc !== kljuc || (!sigKljuc && !tiho && ZADNJI_BIO_BEZ); sigKljuc = kljuc;
   const prosloMin = s.otvoren_utc ? (sad() - new Date(s.otvoren_utc).getTime()) / 60000 : null;
   let us;
-  if (lock || (prosloMin != null && prosloMin > 30)) us = `<div class="ulaz-st ne">⛔ <div>${T("ULAZ PROPUŠTEN – čekaj sljedeći signal", "ENTRY MISSED – wait for the next signal")}<small>${lock ? T("Stop je već u plusu – novi ulaz više nema isti omjer.", "The stop is already in profit – a new entry no longer has the same ratio.") : T("Prošlo je više od 30 min od objave.", "More than 30 min since posting.")}</small></div></div>`;
-  else if (prosloMin != null && prosloMin > 15) us = `<div class="ulaz-st kas">⚠️ <div>${T("KASNI ULAZ – manji očekivani dobitak", "LATE ENTRY – lower expected gain")}<small>${T("Ako ulaziš, samo s ISTIM stopom i ciljem. Za", "If you enter, only with the SAME stop and target. In")} ${fmtMin(30 - prosloMin)} ${T("ulaz se zatvara.", "the entry closes.")}</small></div></div>`;
-  else us = `<div class="ulaz-st da">✅ <div>${T("ULAZ JOŠ MOGUĆ", "ENTRY STILL POSSIBLE")}<small>${T("S istim stopom i ciljem.", "With the same stop and target.")} ${prosloMin != null ? T("Još ~", "About ") + fmtMin(15 - prosloMin) + T(" za puni ulaz.", " left for a full entry.") : ""}</small></div></div>`;
+  if (lock) us = `<div class="ulaz-st ne">⛔ <div>${T("ULAZ PROPUŠTEN – čekaj sljedeći signal", "ENTRY MISSED – wait for the next signal")}<small>${lock ? T("Stop je već u plusu – novi ulaz više nema isti omjer.", "The stop is already in profit – a new entry no longer has the same ratio.") : T("Prošlo je više od 30 min od objave.", "More than 30 min since posting.")}</small></div></div>`;
+  else us = `<div class="ulaz-st da">✅ <div>${T("ULAZ JOŠ MOGUĆ", "ENTRY STILL POSSIBLE")}<small>${T("S istim SL i TP – dok cijena nije prošla TP1.", "With the same SL and TP – while price has not passed TP1.")}</small></div></div>`;
   const red = (n, v, cls, i) => `<div class="raz" style="animation-delay:${.1 + i * .12}s"><span>${n}</span><b class="num ${cls}">${f2(v)}</b><button class="kop" data-kop="${Number(v).toFixed(2)}">⧉</button></div>`;
   w.innerHTML = `<div class="k sig-k ${buy ? "buy" : "sell"} ${novo ? "novo" : ""}">
     <div class="nas"><span>${T("Aktivni signal · otvoren", "Active signal · opened")} ${s.otvoren.slice(11)} (server)</span>${lock ? `<span class="chip pov des"><i></i>🔒 ${T("PROFIT ZAŠTIĆEN", "PROFIT LOCKED")}</span>` : `<span class="chip ${buy ? "buy" : "sell"} des"><i class="p"></i>${T("AKTIVAN", "ACTIVE")}</span>`}</div>
@@ -1303,12 +1310,12 @@ function signalKartica(d, tiho) {
     <div class="prog"><i style="left:${Math.min(pe, pc)}%;width:${Math.abs(pc - pe)}%;background:${tr >= 0 ? "var(--g)" : "var(--r)"}"></i></div>
     <div class="razine">${red(T("Ulaz (entry)", "Entry"), s.ulaz, "", 0)}${red("Stop-loss" + (lock ? " 🔒" : ""), s.stop, lock ? "g" : "c", 1)}${red((s.stepenice ? T("Cilj ~ (stepenice)", "Target ~ (steps)") : T("Cilj (TP)", "Target (TP)")), s.cilj, "g", 2)}</div>
     <div class="tri" style="margin-top:10px">
-      <div class="mini"><span>${T("Rizik : dobit", "Risk : reward")}</span><b class="num">1 : 2</b></div>
+      <div class="mini"><span>${T("Naš lot", "Our lot")}</span><b class="num">0,01</b></div>
       <div class="mini"><span>${T("Stop", "Stop")}</span><b class="num">${f2(s.stop_udaljenost)} $</b></div>
       <div class="mini"><span>${T("Zatvara do", "Closes by")}</span><b class="num">${d.danas.kraj_utc ? lokSat(d.danas.kraj_utc) : "—"}</b></div></div>
     ${us}
     ${lock ? `<p style="font-size:12px;color:var(--g);margin-top:10px">🔒 ${T("Stop je u plusu – profit je zaključan. Pomakni i ti svoj stop na", "The stop is in profit – profit is locked. Move your stop to")} <b class="num">${f2(s.stop)}</b>.</p>`
-      : (s.stepenice ? `<p class="info-t">${T("Kod +1R bot pomiče stop u plus, pa stepenicama dalje. Za tebe je najjednostavnije: postavi cilj (TP) iznad.", "At +1R the bot moves the stop into profit, then step by step. Simplest for you: set the target (TP) above.")}</p>` : "")}
+      : (s.stepenice ? `<p class="info-t">${T("Na TP1 stop ide na pola puta do TP1, na TP2 na TP1 – svaki pomak javljamo u kanalu.", "At TP1 the stop moves halfway to TP1, at TP2 to TP1 – we post every move in the channel.")}</p>` : "")}
     </div>`;
   if (novo) haptic("success");
 }
@@ -1683,6 +1690,7 @@ function statOd(L) {
 }
 function rezultati(d) {
   if (!d) return; dodatneStat(d);
+  const PIP = JED_PIP, U = PIP ? " pips" : "R";
   const sve = (d.povijest || []).slice().reverse(), granica = fPer ? new Date(sad() - fPer * 864e5).toISOString().slice(0, 10) : "";
   const L = sve.filter(x => (!granica || x.zatvoren.slice(0, 10) >= granica) && (!fSmj || x.smjer === fSmj)), S = statOd(L);
   const C = 2 * Math.PI * 40, wr = S ? S.wr : 0;
@@ -1691,9 +1699,10 @@ function rezultati(d) {
     <text x="50" y="52" text-anchor="middle" fill="#f4f1ea" font-size="19" font-weight="850" id="wr-t">${S ? "0%" : "—"}</text><text x="50" y="66" text-anchor="middle" fill="#8d929c" font-size="8">${T("dobitnih", "winners")}</text>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const l = $("wr").querySelector(".luk"); if (l) l.style.strokeDasharray = `${C * wr / 100} ${C}`; }));
   if (S) broji($("wr-t"), wr, v => Math.round(v) + "%");
-  const uk = $("s-uk"); broji(uk, S && S.uk, v => sgn(v) + "R"); uk.className = "num " + (S && S.uk >= 0 ? "g" : "c");
-  broji($("s-n"), S && S.n, v => Math.round(v)); broji($("s-pr"), S && S.pr, v => sgn(v) + "R");
-  $("s-pf").textContent = S && S.pf ? S.pf.toFixed(2) : "—"; $("s-dd").textContent = S ? f2(S.dd) + "R" : "—";
+  const uk = $("s-uk"); broji(uk, S && S.uk, v => rvb(v)); uk.className = "num " + (S && S.uk >= 0 ? "g" : "c");
+  broji($("s-n"), S && S.n, v => Math.round(v)); broji($("s-pr"), S && S.pr, v => rvb(v));
+  $("s-pf").textContent = S && S.pf ? S.pf.toFixed(2) : "—"; $("s-dd").textContent = S ? rvb(S.dd) : "—";
+  [["s-uk", "Ukupno", "Total"], ["s-pr", "Prosjek", "Avg / signal"], ["s-dd", "Najveći pad", "Max drawdown"]].forEach(([id, bs, en]) => $(id).previousElementSibling.textContent = PIP && id === "s-dd" ? T("Pad (pips)", "Drawdown (pips)") : T(bs, en) + (PIP ? " (pips)" : ""));
   $("s-ng").textContent = S ? S.ng : "—"; $("s-nd").textContent = S ? S.nd : "—";
   $("s-mj").textContent = S ? S.mjp + "/" + S.mj : "—"; $("s-zp").textContent = S ? S.zp : "—";
   $("s-wl").textContent = S && S.aw != null && S.al ? (S.aw / -S.al).toLocaleString("de-DE", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " : 1" : "—";
@@ -1704,6 +1713,9 @@ function rezultati(d) {
       <line x1="0" x2="${W}" y1="${nula}" y2="${nula}" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 4"/><path d="${line} L ${W} ${H} L 0 ${H} Z" fill="url(#gz)"/>
       <path class="crta" d="${line}" fill="none" stroke="#e9b949" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${xy[xy.length - 1][0]}" cy="${xy[xy.length - 1][1]}" r="4" fill="#e9b949"/>`;
   } else $("graf").innerHTML = `<text x="160" y="75" text-anchor="middle" fill="#5d626c" font-size="12">${T("Još nema zatvorenih signala", "No closed signals yet")}</text>`;
+  $("r-info").hidden = PIP;
+  $("r-od").textContent = PIP ? T(`Trejdovi Zlatnog signala (0,01 lota) od ${(d.statistika && d.statistika.od || "").slice(0, 10).split("-").reverse().join(".")}. 10 pips = 1 $ na 0,01 lota.` + (d.statistika && d.statistika.ukupno_usd != null ? ` Ukupno ${sgn(d.statistika.ukupno_usd)} $.` : ""),
+      `Zlatni signal trades (0.01 lot) since ${(d.statistika && d.statistika.od || "").slice(0, 10)}. 10 pips = $1 at 0.01 lot.` + (d.statistika && d.statistika.ukupno_usd != null ? ` Total ${sgn(d.statistika.ukupno_usd)} $.` : "")) : "";
   kalendar(d);
   // sedmicni
   const pon = x => { const t = new Date(x); const dd_ = (t.getDay() + 6) % 7; t.setDate(t.getDate() - dd_); return t.toISOString().slice(0, 10); };
@@ -1711,14 +1723,14 @@ function rezultati(d) {
   const tj = k => sve.filter(x => pon(new Date(x.zatvoren.slice(0, 10) + "T12:00:00")) === k), S1 = statOd(tj(ova)), S2 = statOd(tj(pros));
   const dani = L_ => { const m = {}; L_.forEach(x => m[x.zatvoren.slice(0, 10)] = (m[x.zatvoren.slice(0, 10)] || 0) + x.R); const e = Object.entries(m).sort((a, b) => a[1] - b[1]); return e; };
   const e1 = dani(tj(ova));
-  $("sedm").innerHTML = `<div class="mini"><span>${T("Ovaj tjedan", "This week")}</span><b class="num ${S1 && S1.uk >= 0 ? "g" : "c"}">${S1 ? sgn(S1.uk) + "R" : "—"}</b><small>${S1 ? S1.n + T(" signala · ", " signals · ") + Math.round(S1.wr) + "%" : T("još nema", "none yet")}</small></div>
-    <div class="mini"><span>${T("Prošli tjedan", "Last week")}</span><b class="num ${S2 && S2.uk >= 0 ? "g" : "c"}">${S2 ? sgn(S2.uk) + "R" : "—"}</b><small>${S2 ? S2.n + T(" signala · PF ", " signals · PF ") + (S2.pf ? S2.pf.toFixed(2) : "—") : "—"}</small></div>
-    <div class="mini"><span>${T("Najbolji dan", "Best day")}</span><b class="num ${e1.length && e1[e1.length - 1][1] < 0 ? "c" : "g"}">${e1.length ? sgn(e1[e1.length - 1][1]) + "R" : "—"}</b><small>${e1.length ? e1[e1.length - 1][0].slice(8) + "." + e1[e1.length - 1][0].slice(5, 7) + "." : ""}</small></div>
-    <div class="mini"><span>${T("Najlošiji dan", "Worst day")}</span><b class="num ${e1.length && e1[0][1] >= 0 ? "g" : "c"}">${e1.length ? sgn(e1[0][1]) + "R" : "—"}</b><small>${e1.length ? e1[0][0].slice(8) + "." + e1[0][0].slice(5, 7) + "." : ""}</small></div>`;
+  $("sedm").innerHTML = `<div class="mini"><span>${T("Ovaj tjedan", "This week")}</span><b class="num ${S1 && S1.uk >= 0 ? "g" : "c"}">${S1 ? rv(S1.uk) : "—"}</b><small>${S1 ? S1.n + T(" signala · ", " signals · ") + Math.round(S1.wr) + "%" : T("još nema", "none yet")}</small></div>
+    <div class="mini"><span>${T("Prošli tjedan", "Last week")}</span><b class="num ${S2 && S2.uk >= 0 ? "g" : "c"}">${S2 ? rv(S2.uk) : "—"}</b><small>${S2 ? S2.n + T(" signala · PF ", " signals · PF ") + (S2.pf ? S2.pf.toFixed(2) : "—") : "—"}</small></div>
+    <div class="mini"><span>${T("Najbolji dan", "Best day")}</span><b class="num ${e1.length && e1[e1.length - 1][1] < 0 ? "c" : "g"}">${e1.length ? rv(e1[e1.length - 1][1]) : "—"}</b><small>${e1.length ? e1[e1.length - 1][0].slice(8) + "." + e1[e1.length - 1][0].slice(5, 7) + "." : ""}</small></div>
+    <div class="mini"><span>${T("Najlošiji dan", "Worst day")}</span><b class="num ${e1.length && e1[0][1] >= 0 ? "g" : "c"}">${e1.length ? rv(e1[0][1]) : "—"}</b><small>${e1.length ? e1[0][0].slice(8) + "." + e1[0][0].slice(5, 7) + "." : ""}</small></div>`;
   $("bs").innerHTML = ["BUY", "SELL"].map(sm => { const Q = statOd(sve.filter(x => (!granica || x.zatvoren.slice(0, 10) >= granica) && x.smjer === sm));
-    return `<div class="mini"><span>${sm === "BUY" ? "▲" : "▼"} ${sm}</span><b class="num ${Q && Q.uk >= 0 ? "g" : "c"}">${Q ? sgn(Q.uk) + "R" : "—"}</b><small>${Q ? Q.n + " · " + Math.round(Q.wr) + "% · PF " + (Q.pf ? Q.pf.toFixed(2) : "—") : "—"}</small></div>`; }).join("");
+    return `<div class="mini"><span>${sm === "BUY" ? "▲" : "▼"} ${sm}</span><b class="num ${Q && Q.uk >= 0 ? "g" : "c"}">${Q ? rv(Q.uk) : "—"}</b><small>${Q ? Q.n + " · " + Math.round(Q.wr) + "% · PF " + (Q.pf ? Q.pf.toFixed(2) : "—") : "—"}</small></div>`; }).join("");
   const mjs = {}; sve.forEach(x => mjs[x.zatvoren.slice(0, 7)] = (mjs[x.zatvoren.slice(0, 7)] || 0) + x.R);
-  $("mj").innerHTML = Object.entries(mjs).reverse().map(([m, x]) => `<div><span>${m.slice(5)}/${m.slice(2, 4)}</span><b class="num ${x >= 0 ? "g" : "c"}">${sgn(x)}R</b></div>`).join("") || `<p class="sv" style="font-size:13px">—</p>`;
+  $("mj").innerHTML = Object.entries(mjs).reverse().map(([m, x]) => `<div><span>${m.slice(5)}/${m.slice(2, 4)}</span><b class="num ${x >= 0 ? "g" : "c"}">${rv(x)}</b></div>`).join("") || `<p class="sv" style="font-size:13px">—</p>`;
   povijestLista(d); mojNapredak(d); dnevnikDana(d); ghost(d);
   const te = d.test, Ct = 2 * Math.PI * 40;
   $("prsten").innerHTML = `<circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/>
@@ -1738,7 +1750,7 @@ function kalendar(d) {
   for (let i = 0; i < pom; i++) h += "<div></div>";
   for (let i = 1; i <= br; i++) { const k = `${g}-${String(m).padStart(2, "0")}-${String(i).padStart(2, "0")}`, wd = (pom + i - 1) % 7, inf = dani[k];
     let cl = wd >= 5 ? "vik" : "", mal = "";
-    if (R[k] != null) { cl = R[k] >= 0 ? "pl" : "mi"; mal = `<small>${sgn(R[k])}</small>`; }
+    if (R[k] != null) { cl = R[k] >= 0 ? "pl" : "mi"; mal = `<small>${JED_PIP ? rv(R[k]).replace(" pips", "") : sgn(R[k])}</small>`; }
     else if (inf && inf.z === "zatvoreno") cl = "ne"; else if (inf && inf.z === "skraceno") cl = "ne"; else if (inf && inf.z === "vijest") cl = "vj";
     h += `<div class="d ${cl} ${k === dn ? "dan" : ""}" data-d="${k}">${i}${mal}</div>`; }
   $("kal").innerHTML = h;
@@ -1752,7 +1764,7 @@ function danDetalj(k) {
   $("list-sadrzaj").innerHTML = `<h2 style="text-transform:capitalize">${naslov}</h2>
     <p class="op">${inf ? (inf.z === "vijest" ? "📰 " + T("Dan važnih US vijesti", "Major US news day") : "📅 " + esc(T(inf.bs, inf.en)) + " · " + (inf.z === "zatvoreno" ? T("tržište zatvoreno", "market closed") : T("skraćeni dan", "short day"))) : ""}</p>
     ${(() => { const x = (d.dnevnik_dana || []).find(z => z.dan === k); return x && !x.trejdova ? `<div class="upoz" style="margin-bottom:10px">⏸ ${esc(T(x.razlog || "", x.razlog_en || ""))}${x.obrazaca ? T(` · radar: ${x.obrazaca} obrazac(a), ${x.odbijeno} odbijeno`, ` · radar: ${x.obrazaca} setup(s), ${x.odbijeno} rejected`) : ""}</div>` : ""; })()}
-    ${L.length ? `<div class="lst">${L.map(p => trejdRed(p)).join("")}</div><div class="lot"><span>${T("Rezultat dana", "Day result")}</span><b class="num" style="color:${uk >= 0 ? "var(--g)" : "var(--r)"}">${sgn(uk)}R</b></div>`
+    ${L.length ? `<div class="lst">${L.map(p => trejdRed(p)).join("")}</div><div class="lot"><span>${T("Rezultat dana", "Day result")}</span><b class="num" style="color:${uk >= 0 ? "var(--g)" : "var(--r)"}">${rv(uk)}</b></div>`
       : `<div class="lot"><span>${T("Taj dan nije bilo glavnog signala", "No main signal that day")}</span><b style="font-size:30px">—</b></div>`}
     <button class="dalje" style="background:rgba(255,255,255,.07);color:var(--t)" onclick="zatvoriList()">${T("Zatvori", "Close")}</button>`;
   otvoriList(); haptic();
@@ -1760,7 +1772,7 @@ function danDetalj(k) {
 function trejdRed(p, moj) { const b = p.smjer === "BUY", k = p.otvoren + p.smjer, o = MOJ[k];
   return `<div class="st"><div class="ikon ${b ? "buy" : "sell"}">${b ? "▲" : "▼"}</div>
     <div class="sr"><b>${p.smjer}</b> <span class="num">${f2(p.ulaz)} → ${f2(p.izlaz)} · ${p.otvoren.slice(8, 10)}.${p.otvoren.slice(5, 7)}. ${p.otvoren.slice(11)} · ${esc(T(...(RAZ[p.razlog] || [p.razlog, p.razlog])))}</span></div>
-    <b class="num ${p.R >= 0 ? "g" : "c"}">${sgn(p.R)}R</b>
+    <b class="num ${p.R >= 0 ? "g" : "c"}">${rv(p.R)}</b>
     ${moj ? `<div class="moj"><button class="u ${o === "u" ? "akt" : ""}" data-moj="${esc(k)}" data-v="u">✅</button><button class="p ${o === "p" ? "akt" : ""}" data-moj="${esc(k)}" data-v="p">⏭</button></div>` : ""}</div>`; }
 function dnevnikDana(d) {
   const L = d.dnevnik_dana || [];
@@ -1775,17 +1787,17 @@ function dnevnikDana(d) {
     const opis = x.otvoren ? T("trejd u tijeku", "trade in progress") : x.trejdova ? T(`${x.trejdova} trejd`, `${x.trejdova} trade`) : esc(T(x.razlog || "bez trejda", x.razlog_en || "no trade"));
     return `<div class="st"><div class="ikon ${x.trejdova ? (x.R >= 0 ? "buy" : "sell") : "pr"}" style="font-size:16px">${ik}</div>
       <div class="sr"><b style="text-transform:capitalize">${dt}</b><span>${opis}${rad}</span></div>
-      ${x.trejdova && !x.otvoren ? `<b class="num ${x.R >= 0 ? "g" : "c"}">${sgn(x.R)}R</b>` : `<span class="tag p">${T("bez ulaza", "no entry")}</span>`}</div>`; }).join("")
+      ${x.trejdova && !x.otvoren ? `<b class="num ${x.R >= 0 ? "g" : "c"}">${rv(x.R)}</b>` : `<span class="tag p">${T("bez ulaza", "no entry")}</span>`}</div>`; }).join("")
     : `<p class="sv" style="font-size:13px">${T("Dnevnik se puni od danas – svaki dan, i bez trejda.", "The log fills from today – every day, even without a trade.")}</p>`;
 }
 function ghost(d) {
   const g = d.preskoceni; $("k-ghost").style.display = g && g.n ? "" : "none"; if (!g || !g.n) return;
   $("gh-sum").innerHTML = `<div class="mini"><span>${T("Odbijeno", "Rejected")}</span><b class="num">${g.n}</b></div>
     <div class="mini"><span>${T("Bili bi dobitni", "Would have won")}</span><b class="num">${g.dobitnih}</b></div>
-    <div class="mini"><span>${T("Da je ušao", "If entered")}</span><b class="num ${g.R >= 0 ? "g" : "c"}">${sgn(g.R)}R</b></div>`;
+    <div class="mini"><span>${T("Da je ušao", "If entered")}</span><b class="num ${g.R >= 0 ? "g" : "c"}">${rv(g.R)}</b></div>`;
   $("gh-txt").textContent = g.R < 0 ? T(`Filter ocjene je u zadnjih 30 dana sačuvao račun od ${f2(-g.R)}R gubitka.`, `The score filter saved the account from a ${f2(-g.R)}R loss in the last 30 days.`)
-    : T(`Odbijeni signali bi ovaj put donijeli ${sgn(g.R)}R – i to objavljujemo. Filter se procjenjuje kroz duže razdoblje (cilj 2R, do zatvaranja dana).`,
-        `Rejected signals would have made ${sgn(g.R)}R this time – and we publish that too. The filter is judged over longer periods (2R target, until day close).`);
+    : T(`Odbijeni signali bi ovaj put donijeli ${rv(g.R)} – i to objavljujemo. Filter se procjenjuje kroz duže razdoblje (cilj 2R, do zatvaranja dana).`,
+        `Rejected signals would have made ${rv(g.R)} this time – and we publish that too. The filter is judged over longer periods (2R target, until day close).`);
 }
 function povijestLista(d) {
   const P = (d.povijest || []).slice(0, 20);
@@ -1798,8 +1810,8 @@ function mojNapredak(d) {
   const ru = u.reduce((a, x) => a + x.R, 0), rp = pr.reduce((a, x) => a + x.R, 0);
   const mjn = d.danas.server_vrijeme.slice(0, 7), um = u.filter(p => p.zatvoren.slice(0, 7) === mjn).reduce((a, x) => a + x.R, 0);
   $("moj").innerHTML = `<div class="mini"><span>${T("Moji trejdovi", "My trades")}</span><b class="num">${u.length}</b><small>${T("praćeno ", "tracked ")}${u.length + pr.length}</small></div>
-    <div class="mini"><span>${T("Moj rezultat", "My result")}</span><b class="num ${ru >= 0 ? "g" : "c"}">${u.length ? sgn(ru) + "R" : "—"}</b><small>${T("ovaj mjesec ", "this month ")}${u.length ? sgn(um) + "R" : "—"}</small></div>
-    <div class="mini"><span>${T("Propušteni", "Skipped")}</span><b class="num">${pr.length}</b><small>${pr.length ? T("bilo bi ", "would be ") + sgn(rp) + "R" : "—"}</small></div>
+    <div class="mini"><span>${T("Moj rezultat", "My result")}</span><b class="num ${ru >= 0 ? "g" : "c"}">${u.length ? rv(ru) : "—"}</b><small>${T("ovaj mjesec ", "this month ")}${u.length ? rv(um) : "—"}</small></div>
+    <div class="mini"><span>${T("Propušteni", "Skipped")}</span><b class="num">${pr.length}</b><small>${pr.length ? T("bilo bi ", "would be ") + rv(rp) : "—"}</small></div>
     <div class="mini"><span>${T("Disciplina", "Discipline")}</span><b class="num zl">${u.length + pr.length ? Math.round(u.length / (u.length + pr.length) * 100) + "%" : "—"}</b><small>${T("udio ulazaka", "entries taken")}</small></div>`;
 }
 function spremiMoj() { const s = JSON.stringify(MOJ); try { localStorage.setItem("zs_moj", s); } catch (e) {}
@@ -1876,7 +1888,6 @@ function proSif() { try { return localStorage.getItem(PRO_KLJUC) || mojLoz(); } 
 async function proOsvjezi(d) {
   const zak = $("an-zak"), pv = $("an-pro");
   if (!zak) return;
-  $("an-poziv").onclick = () => { const u = d.bot ? `https://t.me/${d.bot}?start=poziv` : null; if (!u) return; haptic("light"); if (tg) tg.openTelegramLink(u); else open(u, "_blank"); };
   const sif = proSif();
   if (!d.pro && mojLoz()) {            // vlasnik: nema jos PRO podataka (stari analizator/objavljivac)
     zak.hidden = true; pv.hidden = false;
@@ -1935,7 +1946,7 @@ async function ucitaj() {
     const r = await fetch("signali.json?t=" + Date.now(), {cache: "no-store"});
     const d = await r.json();
     ZADNJI_BIO_BEZ = !!(ZADNJI && !ZADNJI.danas.signal);
-    ZADNJI = d; prikazi(d);
+    ZADNJI = d; pripremiJedinice(d); prikazi(d);
   } catch (e) { $("azur").textContent = T("nema veze s podacima", "no data connection"); $("tocka").className = "tocka cr"; }
   clearTimeout(ucitaj._t);
   const fz = ZADNJI && ZADNJI.danas.radar && ZADNJI.danas.radar.faza;
@@ -1968,6 +1979,26 @@ function prikazi(d, tiho) {
   document.querySelectorAll("#gumbi a").forEach(a => a.onclick = e => { if (tg && a.href.includes("t.me")) { e.preventDefault(); tg.openTelegramLink(a.href); } });
 }
 $("an-otk").onclick = proOtkljucaj;
+// link za poziv: prikaze se odmah u aplikaciji (kopiraj / podijeli); broj poziva i sifru salje bot
+$("an-poziv").onclick = () => {
+  haptic("light");
+  const bot = ZADNJI && ZADNJI.bot_ime, id = tgId(), w = $("an-link");
+  if (!bot) { toast(T("Link još nije dostupan – pokušaj za minutu.", "Link not available yet – try again in a minute.")); return; }
+  if (!id) { toast(T("Otvori aplikaciju iz Telegrama.", "Open the app from Telegram.")); return; }
+  const link = `https://t.me/${bot}?start=r${id}`;
+  const por = T("🥇 Zlatni signal – besplatni signali za zlato. Pridruži se preko mog linka:", "🥇 Zlatni signal – free gold signals. Join with my link:");
+  w.hidden = false;
+  w.innerHTML = `<div class="sv" style="font-size:12.5px;margin-bottom:6px">${T("Tvoj link za poziv", "Your invite link")}</div>
+    <div class="num" style="font-size:13px;word-break:break-all;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);text-align:left">${esc(link)}</div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="gumb sek" style="flex:1" id="an-l-kop">📋 ${T("Kopiraj", "Copy")}</button>
+      <button class="gumb pl" style="flex:1" id="an-l-dij">📤 ${T("Podijeli", "Share")}</button></div>
+    <button class="gumb sek" style="margin-top:8px" id="an-l-broj">👥 ${T("Koliko sam pozvao? (bot)", "How many have I invited? (bot)")}</button>
+    <p class="sv" style="font-size:12px;margin-top:8px">${T("Računa se svaka nova osoba koja pokrene bota preko tvog linka. Kod 10 bot ti sam pošalje šifru.", "Every new person who starts the bot via your link counts. At 10 the bot sends you the code.")}</p>`;
+  $("an-l-kop").onclick = () => { try { navigator.clipboard.writeText(link); } catch (e) {} haptic("success"); toast(T("Link kopiran", "Link copied")); };
+  $("an-l-dij").onclick = () => { const u = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(por)}`; if (tg) tg.openTelegramLink(u); else open(u, "_blank"); };
+  $("an-l-broj").onclick = () => { const u = `https://t.me/${bot}?start=poziv`; if (tg) tg.openTelegramLink(u); else open(u, "_blank"); };
+};
 function otvoriKanal() { if (!KANAL) return; haptic("light"); if (tg && KANAL.includes("t.me")) tg.openTelegramLink(KANAL); else open(KANAL, "_blank"); }
 $("hdr-kan").onclick = otvoriKanal; $("kanal-idi").onclick = otvoriKanal; $("k-kanal").onclick = e => { if (e.target.id !== "kanal-idi") otvoriKanal(); };
 setInterval(() => { if (ZADNJI) { danas(ZADNJI, true); } }, 30000);   // odbrojavanja i status ulaza
@@ -1984,10 +2015,10 @@ const UVOD = () => [
        ["⚡", T("<b>Svaki signal s ulazom, stop-lossom i TP-ovima</b> – dodirom kopiraš u MT5", "<b>Every signal with entry, stop-loss and TPs</b> – tap to copy into MT5")],
        ["🔒", T("<b>Zaštita profita</b> – na TP1 stop ide na pola puta do TP1", "<b>Profit protection</b> – at TP1 the stop moves halfway to TP1")]]},
   {ik: "📲", h: T("Kako koristiti", "How to use it"), p: T("Četiri koraka od obavijesti do trejda.", "Four steps from notification to trade."),
-   l: [["1️⃣", T("<b>Uključi obavijesti</b> kanala 🔔 – najava 🟡 stiže prije signala", "<b>Turn on</b> channel notifications 🔔 – the 🟡 alert comes before the signal")],
+   l: [["1️⃣", T("<b>Uključi obavijesti</b> kanala 🔔 – signal stiže čim ga analizator odobri", "<b>Turn on</b> channel notifications 🔔 – the signal arrives as soon as the analyser approves it")],
        ["2️⃣", T("<b>Kad stigne signal</b> – dodirni ULAZ, SL i TP da se kopiraju", "<b>When the signal arrives</b> – tap ENTRY, SL and TP to copy them")],
-       ["3️⃣", T("<b>Lot izračunaj</b> u aplikaciji (Rizik) – 1–2% računa", "<b>Calculate your lot</b> in the app (Risk) – 1–2% of the account")],
-       ["4️⃣", T("<b>Uđi u ~15 min</b> s istim stopom i ciljem – status piše u aplikaciji", "<b>Enter within ~15 min</b> with the same stop and target – the app shows the status")]]},
+       ["3️⃣", T("<b>Lot</b> – mi trejdamo 0,01 (1$ po 1$ pomaka); riskiraj najviše 1–2% računa", "<b>Lot</b> – we trade 0.01 ($1 per $1 move); risk max 1–2% of the account")],
+       ["4️⃣", T("<b>Prati objave</b> – na TP1 i TP2 javimo gdje pomaknuti SL", "<b>Follow the posts</b> – at TP1 and TP2 we tell you where to move the SL")]]},
   {ik: "📈", h: T("Što možeš očekivati", "What to expect"), p: T("Iskreno, bez obećanja.", "Honestly, no promises."),
    l: [["📅", T("<b>Broj signala ovisi o tržištu</b> – nekad više dnevno, nekad nijedan", "<b>The number of signals depends on the market</b> – sometimes several a day, sometimes none")],
        ["✅", T("<b>Rezultati testa i uživo</b> su uvijek javni u aplikaciji", "<b>Test and live results</b> are always public in the app")],
@@ -1999,8 +2030,8 @@ const UVOD = () => [
        ["🧪", T("<b>Prvo demo ili cent račun</b> 2–4 tjedna", "<b>Start on demo or cent</b> for 2–4 weeks")],
        ["⚠️", T("Trgovanje s polugom nosi <b>visok rizik</b> – riskiraj samo novac koji smiješ izgubiti", "Leveraged trading carries <b>high risk</b> – only risk money you can afford to lose")]]},
   {ik: "🚀", h: T("Spreman si!", "You're ready!"), p: T("Pridruži se kanalu i uključi obavijesti – signali tamo stižu prvi.", "Join the channel and turn on notifications – signals arrive there first."),
-   l: [["📢", T("<b>Kanal</b> – signali, najave, izvještaji", "<b>Channel</b> – signals, alerts, reports")],
-       ["📱", T("<b>Aplikacija</b> – signal, kalkulator, statistika, kalendar", "<b>App</b> – signal, calculator, statistics, calendar")],
+   l: [["📢", T("<b>Kanal</b> – signali, TP i pomak SL-a, rezultati", "<b>Channel</b> – signals, TP and SL moves, results")],
+       ["📱", T("<b>Aplikacija</b> – signal, analizator, rezultati, kalendar", "<b>App</b> – signal, analyser, results, calendar")],
        ["🎓", T("Uvod uvijek možeš ponovno otvoriti na početnoj ili u Info", "You can reopen this intro any time on the home screen or in Info")]], zadnji: true}];
 let uvI = 0;
 function crtajUvod() {
