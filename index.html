@@ -813,7 +813,7 @@
         <div class="mini"><span data-en="Win : loss">Dobit : gubitak</span><b class="num" id="s-wl">—</b></div>
       </div>
       <svg class="graf" id="graf" viewBox="0 0 320 150" preserveAspectRatio="none" style="height:150px;margin-top:12px"></svg>
-      <p class="info-t" id="r-od" style="color:var(--t)"></p>
+      <div id="r-novac"></div><p class="info-t" id="r-od" style="color:var(--t)"></p>
       <p class="info-t" id="r-info" data-en="Equity curve in R · 1R = the distance from entry to stop-loss on each signal. Bot trades a fixed 0.01 lot ($1 per $1 price move), so 1R is usually $5–15. Results are in R so they don't depend on account size.">Krivulja kapitala u R · 1R = udaljenost od ulaza do stop-lossa na svakom signalu. Bot trejda fiksno 0,01 lota (1$ po 1$ pomaka cijene), pa je 1R obično 5–15$. Rezultati su u R da ne ovise o veličini računa.</p></div>
     <div class="k"><div class="kal-h"><button id="kal-l">‹</button><b id="kal-nas"></b><button id="kal-d">›</button></div>
       <div class="kal" id="kal"></div>
@@ -893,7 +893,7 @@
   </section>
 </main>
 <footer id="upoz"></footer>
-<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v10.5</div>
+<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v10.6</div>
 <div class="sloj" id="sloj"></div>
 <div class="list" id="list"><div class="rucka"></div><div id="list-sadrzaj"></div></div>
 <div class="toast" id="toast"></div>
@@ -921,10 +921,11 @@ const f2 = x => (x==null||isNaN(x)) ? "—" : Number(x).toLocaleString("de-DE",{
 const sgn = x => (x>0?"+":"") + f2(x);
 // rezultati: u nacinu analizatora u pipsima (0,01 lota), inace u R
 let JED_PIP = false;
-const rvb = x => rv(x).replace(" pips", "");   // broj bez jedinice (za uske plocice)
+const rvb = x => rv(x).replace(" pips", "");
+const usd = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x || 0).toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " $";   // broj bez jedinice (za uske plocice)
 const rv = x => JED_PIP ? (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(Math.round(x)).toLocaleString("de-DE") + " pips" : sgn(x) + "R";
 function pripremiJedinice(d) {
-  JED_PIP = !!(d && d.an && (d.povijest || []).length && (d.povijest || []).every(x => x.pips != null));
+  JED_PIP = !!(d && d.an);
   if (JED_PIP) (d.povijest || []).forEach(x => { if (x.R0 == null) { x.R0 = x.R; x.R = x.pips; } });
 }
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1702,6 +1703,9 @@ function rezultati(d) {
   const uk = $("s-uk"); broji(uk, S && S.uk, v => rvb(v)); uk.className = "num " + (S && S.uk >= 0 ? "g" : "c");
   broji($("s-n"), S && S.n, v => Math.round(v)); broji($("s-pr"), S && S.pr, v => rvb(v));
   $("s-pf").textContent = S && S.pf ? S.pf.toFixed(2) : "—"; $("s-dd").textContent = S ? rvb(S.dd) : "—";
+  { let sm = $("s-uk2"); if (!sm) { sm = document.createElement("small"); sm.id = "s-uk2"; $("s-uk").after(sm); }
+    const u$ = PIP ? (d.povijest || []).reduce((a, x) => a + (x.usd || 0), 0) : 0;
+    sm.textContent = PIP && (d.povijest || []).length ? usd(u$) : ""; sm.className = "num " + (u$ >= 0 ? "g" : "c"); }
   [["s-uk", "Ukupno", "Total"], ["s-pr", "Prosjek", "Avg / signal"], ["s-dd", "Najveći pad", "Max drawdown"]].forEach(([id, bs, en]) => $(id).previousElementSibling.textContent = PIP && id === "s-dd" ? T("Pad (pips)", "Drawdown (pips)") : T(bs, en) + (PIP ? " (pips)" : ""));
   $("s-ng").textContent = S ? S.ng : "—"; $("s-nd").textContent = S ? S.nd : "—";
   $("s-mj").textContent = S ? S.mjp + "/" + S.mj : "—"; $("s-zp").textContent = S ? S.zp : "—";
@@ -1714,8 +1718,18 @@ function rezultati(d) {
       <path class="crta" d="${line}" fill="none" stroke="#e9b949" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${xy[xy.length - 1][0]}" cy="${xy[xy.length - 1][1]}" r="4" fill="#e9b949"/>`;
   } else $("graf").innerHTML = `<text x="160" y="75" text-anchor="middle" fill="#5d626c" font-size="12">${T("Još nema zatvorenih signala", "No closed signals yet")}</text>`;
   $("r-info").hidden = PIP;
-  $("r-od").textContent = PIP ? T(`Trejdovi Zlatnog signala (0,01 lota) od ${(d.statistika && d.statistika.od || "").slice(0, 10).split("-").reverse().join(".")}. 10 pips = 1 $ na 0,01 lota.` + (d.statistika && d.statistika.ukupno_usd != null ? ` Ukupno ${sgn(d.statistika.ukupno_usd)} $.` : ""),
-      `Zlatni signal trades (0.01 lot) since ${(d.statistika && d.statistika.od || "").slice(0, 10)}. 10 pips = $1 at 0.01 lot.` + (d.statistika && d.statistika.ukupno_usd != null ? ` Total ${sgn(d.statistika.ukupno_usd)} $.` : "")) : "";
+  {
+    const P = (d.povijest || []), dob = P.filter(x => (x.usd || 0) > 0), gub = P.filter(x => (x.usd || 0) < 0);
+    const zd = dob.reduce((a, x) => a + x.usd, 0), zg = gub.reduce((a, x) => a + x.usd, 0);
+    const pd = dob.reduce((a, x) => a + (x.pips || 0), 0), pg = gub.reduce((a, x) => a + (x.pips || 0), 0);
+    $("r-novac").innerHTML = PIP ? `<div class="mini-red" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px">
+      <div class="mini"><span>${T("Zarađeno", "Won")}</span><b class="num g">${usd(zd)}</b><small>${rv(pd)}</small><small>${dob.length} ${T("trejdova", "trades")}</small></div>
+      <div class="mini"><span>${T("Izgubljeno", "Lost")}</span><b class="num c">${usd(zg)}</b><small>${rv(pg)}</small><small>${gub.length} ${T("trejdova", "trades")}</small></div>
+      <div class="mini"><span>${T("Neto", "Net")}</span><b class="num ${zd + zg >= 0 ? "g" : "c"}">${P.length ? usd(zd + zg) : "—"}</b><small>${P.length ? rv(pd + pg) : T("još nema", "none yet")}</small></div></div>` : "";
+    const od = (d.statistika && d.statistika.od || "").slice(0, 10).split("-").reverse().join(".");
+    $("r-od").textContent = PIP ? T(`Stvarni trejdovi Zlatnog signala na 0,01 lota${od ? " od " + od : ""}. 10 pips = 1 $. Iznosi u $ su stvarni rezultat računa (uz spread i proviziju).`,
+      `Real Zlatni signal trades at 0.01 lot${od ? " since " + od : ""}. 10 pips = $1. $ amounts are the real account result (incl. spread and commission).`) : "";
+  }
   kalendar(d);
   // sedmicni
   const pon = x => { const t = new Date(x); const dd_ = (t.getDay() + 6) % 7; t.setDate(t.getDate() - dd_); return t.toISOString().slice(0, 10); };
@@ -1772,7 +1786,7 @@ function danDetalj(k) {
 function trejdRed(p, moj) { const b = p.smjer === "BUY", k = p.otvoren + p.smjer, o = MOJ[k];
   return `<div class="st"><div class="ikon ${b ? "buy" : "sell"}">${b ? "▲" : "▼"}</div>
     <div class="sr"><b>${p.smjer}</b> <span class="num">${f2(p.ulaz)} → ${f2(p.izlaz)} · ${p.otvoren.slice(8, 10)}.${p.otvoren.slice(5, 7)}. ${p.otvoren.slice(11)} · ${esc(T(...(RAZ[p.razlog] || [p.razlog, p.razlog])))}</span></div>
-    <b class="num ${p.R >= 0 ? "g" : "c"}">${rv(p.R)}</b>
+    <div style="text-align:right"><b class="num ${p.R >= 0 ? "g" : "c"}">${rv(p.R)}</b>${JED_PIP && p.usd != null ? `<small class="num ${p.usd >= 0 ? "g" : "c"}" style="display:block">${usd(p.usd)}</small>` : ""}</div>
     ${moj ? `<div class="moj"><button class="u ${o === "u" ? "akt" : ""}" data-moj="${esc(k)}" data-v="u">✅</button><button class="p ${o === "p" ? "akt" : ""}" data-moj="${esc(k)}" data-v="p">⏭</button></div>` : ""}</div>`; }
 function dnevnikDana(d) {
   const L = d.dnevnik_dana || [];
@@ -1783,15 +1797,15 @@ function dnevnikDana(d) {
   $("dd-lista").innerHTML = L.length ? L.slice(0, 25).map(x => {
     const dt = new Date(x.dan + "T12:00:00").toLocaleDateString(LANG === "en" ? "en-GB" : "hr-HR", {weekday: "short", day: "numeric", month: "numeric"});
     const ik = x.otvoren ? "▶️" : x.trejdova ? (x.R > 0 ? "✅" : x.R < 0 ? "❌" : "➖") : "⏸";
-    const rad = x.obrazaca ? T(` · radar: ${x.obrazaca} obrazac(a), ${x.odbijeno} odbijeno`, ` · radar: ${x.obrazaca} setup(s), ${x.odbijeno} rejected`) : "";
-    const opis = x.otvoren ? T("trejd u tijeku", "trade in progress") : x.trejdova ? T(`${x.trejdova} trejd`, `${x.trejdova} trade`) : esc(T(x.razlog || "bez trejda", x.razlog_en || "no trade"));
+    const rad = JED_PIP ? (x.trejdova && !x.otvoren ? T(` · ${x.dobitnih || 0} dobitnih, ${x.gubitnih || 0} gubitnih`, ` · ${x.dobitnih || 0} won, ${x.gubitnih || 0} lost`) : "") : x.obrazaca ? T(` · radar: ${x.obrazaca} obrazac(a), ${x.odbijeno} odbijeno`, ` · radar: ${x.obrazaca} setup(s), ${x.odbijeno} rejected`) : "";
+    const opis = x.otvoren ? T("trejd u tijeku", "trade in progress") : x.trejdova ? T(`${x.trejdova} trejd${x.trejdova > 1 ? "a" : ""}`, `${x.trejdova} trade${x.trejdova > 1 ? "s" : ""}`) : esc(T(x.razlog || "bez trejda", x.razlog_en || "no trade"));
     return `<div class="st"><div class="ikon ${x.trejdova ? (x.R >= 0 ? "buy" : "sell") : "pr"}" style="font-size:16px">${ik}</div>
       <div class="sr"><b style="text-transform:capitalize">${dt}</b><span>${opis}${rad}</span></div>
-      ${x.trejdova && !x.otvoren ? `<b class="num ${x.R >= 0 ? "g" : "c"}">${rv(x.R)}</b>` : `<span class="tag p">${T("bez ulaza", "no entry")}</span>`}</div>`; }).join("")
+      ${x.trejdova && !x.otvoren ? `<div style="text-align:right"><b class="num ${x.R >= 0 ? "g" : "c"}">${rv(x.R)}</b>${JED_PIP && x.usd != null ? `<small class="num ${x.usd >= 0 ? "g" : "c"}" style="display:block">${usd(x.usd)}</small>` : ""}</div>` : `<span class="tag p">${T("bez ulaza", "no entry")}</span>`}</div>`; }).join("")
     : `<p class="sv" style="font-size:13px">${T("Dnevnik se puni od danas – svaki dan, i bez trejda.", "The log fills from today – every day, even without a trade.")}</p>`;
 }
 function ghost(d) {
-  const g = d.preskoceni; $("k-ghost").style.display = g && g.n ? "" : "none"; if (!g || !g.n) return;
+  const g = JED_PIP ? null : d.preskoceni; $("k-ghost").style.display = g && g.n ? "" : "none"; if (!g || !g.n) return;
   $("gh-sum").innerHTML = `<div class="mini"><span>${T("Odbijeno", "Rejected")}</span><b class="num">${g.n}</b></div>
     <div class="mini"><span>${T("Bili bi dobitni", "Would have won")}</span><b class="num">${g.dobitnih}</b></div>
     <div class="mini"><span>${T("Da je ušao", "If entered")}</span><b class="num ${g.R >= 0 ? "g" : "c"}">${rv(g.R)}</b></div>`;
@@ -1819,7 +1833,7 @@ function spremiMoj() { const s = JSON.stringify(MOJ); try { localStorage.setItem
 function ucitajMoj() { try { MOJ = JSON.parse(localStorage.getItem("zs_moj") || "{}"); } catch (e) { MOJ = {}; }
   try { if (tg && tg.CloudStorage) tg.CloudStorage.getItem("moj", (e, v) => { if (!e && v) { try { MOJ = JSON.parse(v); if (ZADNJI) { povijestLista(ZADNJI); mojNapredak(ZADNJI); } } catch (x) {} } }); } catch (e) {} }
 function dodatneStat(d) {
-  const S = d.dodatne && d.dodatne.stat;
+  const S = !JED_PIP && d.dodatne && d.dodatne.stat;
   $("k-dod-stat").style.display = S ? "" : "none"; if (!S) return;
   $("dod-stat").innerHTML = [[T("Aktivirano", "Triggered"), (S.zatvoreno || 0) + "/" + (S.izdano || 0), ""], [T("Dobitnih", "Winners"), (S.dobitnih_pct || 0) + "%", ""],
     [T("Ukupno", "Total"), sgn(S.ukupno_R || 0) + "R", (S.ukupno_R || 0) >= 0 ? "g" : "c"], [T("Najveći pad", "Max drawdown"), f2(S.dd_R || 0) + "R", "c"]]
