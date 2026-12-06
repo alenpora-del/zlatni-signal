@@ -746,7 +746,7 @@
       <input id="an-sif" type="text" autocomplete="off" autocapitalize="characters" placeholder="ŠIFRA" style="margin-top:14px;text-align:center;letter-spacing:3px;font-weight:700">
       <p id="an-por" class="sv" style="font-size:12.5px;min-height:18px;margin:6px 0"></p>
       <button class="gumb pl" id="an-otk" data-en="🔓 Unlock">🔓 Otključaj</button>
-      <div class="upoz" style="margin-top:14px;text-align:left" data-en="🎁 <b>How do I get the code?</b> Invite 10 new people to our bot with your personal link – the bot sends you the code automatically. The code works only on your Telegram account.">🎁 <b>Kako dobiti šifru?</b> Pozovi 10 novih ljudi u našeg bota svojim linkom – bot ti šifru pošalje automatski. Šifra radi samo na tvom Telegram računu.</div>
+      <div class="upoz" style="margin-top:14px;text-align:left" data-en="🎁 <b>How do I get the code?</b> Invite 10 new people to our bot with your personal link – the bot sends you the code automatically. The code works only on your Telegram account.<br>💎 <b>100+ invites</b> = partner package with special perks.">🎁 <b>Kako dobiti šifru?</b> Pozovi 10 novih ljudi u našeg bota svojim linkom – bot ti šifru pošalje automatski. Šifra radi samo na tvom Telegram računu.<br>💎 <b>100+ poziva</b> = paket suradnje s posebnim pogodnostima.</div>
       <button class="gumb sek" id="an-poziv" style="margin-top:10px" data-en="👥 Get my invite link">👥 Uzmi svoj link za poziv</button>
       <div id="an-link" hidden style="margin-top:12px"></div>
     </div>
@@ -2001,8 +2001,9 @@ async function pozBroj(id) {
     const h = Array.from(new Uint8Array(await cs.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: enc.encode("zs-pozivi"), iterations: 3000}, k, 256)))
       .map(v => v.toString(16).padStart(2, "0")).join("").slice(0, 16);
     const p = ((ZADNJI && ZADNJI.pozivi) || {})[h] || [0, 0];
-    el.textContent = `${Math.min(p[0], 10)} / 10`;
-    el2.textContent = p[1] ? T("🔑 Šifra je spremna – dodirni „Otvori bota” (ili mu pošalji /sifra)", "🔑 Your code is ready – tap “Open the bot” (or send it /sifra)")
+    el.textContent = p[0] >= 10 ? `${p[0]} / 100` : `${p[0]} / 10`;
+    el2.textContent = p[0] >= 100 ? T("💎 Partner si – paket suradnje! Javit ćemo ti se 🤝", "💎 You're a partner – we'll contact you 🤝")
+      : p[1] ? T(`🔑 Šifra je spremna (bot → /sifra) · do paketa suradnje 💎 još ${100 - p[0]}`, `🔑 Code ready (bot → /sifra) · ${100 - p[0]} more to the partner package 💎`)
       : T(`još ${Math.max(0, 10 - p[0])} do šifre`, `${Math.max(0, 10 - p[0])} more to get the code`);
   } catch (e) { el.textContent = "—"; }
 }
