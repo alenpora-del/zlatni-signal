@@ -893,7 +893,7 @@
   </section>
 </main>
 <footer id="upoz"></footer>
-<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v10.4</div>
+<div id="ver" style="text-align:center;font-size:10px;color:#3d4149;padding-bottom:8px;-webkit-user-select:none;user-select:none">Zlatni signal · v10.5</div>
 <div class="sloj" id="sloj"></div>
 <div class="list" id="list"><div class="rucka"></div><div id="list-sadrzaj"></div></div>
 <div class="toast" id="toast"></div>
@@ -1979,6 +1979,19 @@ function prikazi(d, tiho) {
   document.querySelectorAll("#gumbi a").forEach(a => a.onclick = e => { if (tg && a.href.includes("t.me")) { e.preventDefault(); tg.openTelegramLink(a.href); } });
 }
 $("an-otk").onclick = proOtkljucaj;
+async function pozBroj(id) {
+  const el = $("an-l-n"), el2 = $("an-l-n2"); if (!el) return;
+  try {
+    const cs = crypto.subtle, enc = new TextEncoder();
+    const k = await cs.importKey("raw", enc.encode(id), "PBKDF2", false, ["deriveBits"]);
+    const h = Array.from(new Uint8Array(await cs.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: enc.encode("zs-pozivi"), iterations: 3000}, k, 256)))
+      .map(v => v.toString(16).padStart(2, "0")).join("").slice(0, 16);
+    const p = ((ZADNJI && ZADNJI.pozivi) || {})[h] || [0, 0];
+    el.textContent = `${Math.min(p[0], 10)} / 10`;
+    el2.textContent = p[1] ? T("🔑 Šifra je spremna – dodirni „Otvori bota” (ili mu pošalji /sifra)", "🔑 Your code is ready – tap “Open the bot” (or send it /sifra)")
+      : T(`još ${Math.max(0, 10 - p[0])} do šifre`, `${Math.max(0, 10 - p[0])} more to get the code`);
+  } catch (e) { el.textContent = "—"; }
+}
 // link za poziv: prikaze se odmah u aplikaciji (kopiraj / podijeli); broj poziva i sifru salje bot
 $("an-poziv").onclick = () => {
   haptic("light");
@@ -1993,11 +2006,14 @@ $("an-poziv").onclick = () => {
     <div style="display:flex;gap:8px;margin-top:8px">
       <button class="gumb sek" style="flex:1" id="an-l-kop">📋 ${T("Kopiraj", "Copy")}</button>
       <button class="gumb pl" style="flex:1" id="an-l-dij">📤 ${T("Podijeli", "Share")}</button></div>
-    <button class="gumb sek" style="margin-top:8px" id="an-l-broj">👥 ${T("Koliko sam pozvao? (bot)", "How many have I invited? (bot)")}</button>
+    <div class="mini" style="margin-top:10px;text-align:center"><span>${T("Pozvano do sada", "Invited so far")}</span><b class="num" id="an-l-n" style="font-size:22px">…</b><small id="an-l-n2"></small></div>
+    <button class="gumb sek" style="margin-top:8px" id="an-l-broj">🤖 ${T("Otvori bota", "Open the bot")}</button>
     <p class="sv" style="font-size:12px;margin-top:8px">${T("Računa se svaka nova osoba koja pokrene bota preko tvog linka. Kod 10 bot ti sam pošalje šifru.", "Every new person who starts the bot via your link counts. At 10 the bot sends you the code.")}</p>`;
   $("an-l-kop").onclick = () => { try { navigator.clipboard.writeText(link); } catch (e) {} haptic("success"); toast(T("Link kopiran", "Link copied")); };
   $("an-l-dij").onclick = () => { const u = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(por)}`; if (tg) tg.openTelegramLink(u); else open(u, "_blank"); };
-  $("an-l-broj").onclick = () => { const u = `https://t.me/${bot}?start=poziv`; if (tg) tg.openTelegramLink(u); else open(u, "_blank"); };
+  $("an-l-broj").onclick = () => { const u = `https://t.me/${bot}?start=poziv`;
+    try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(u); setTimeout(() => { if (!document.hidden) try { tg.openLink(u); } catch (e) { open(u, "_blank"); } }, 900); } else open(u, "_blank"); } catch (e) { open(u, "_blank"); } };
+  pozBroj(id);
 };
 function otvoriKanal() { if (!KANAL) return; haptic("light"); if (tg && KANAL.includes("t.me")) tg.openTelegramLink(KANAL); else open(KANAL, "_blank"); }
 $("hdr-kan").onclick = otvoriKanal; $("kanal-idi").onclick = otvoriKanal; $("k-kanal").onclick = e => { if (e.target.id !== "kanal-idi") otvoriKanal(); };
