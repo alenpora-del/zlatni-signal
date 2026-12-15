@@ -1028,7 +1028,9 @@ function mirovanje(d) {
   let raz = null;
   if (t.status_kod === "vikend" || (stari && (wd === 0 || wd === 6))) raz = ["vikend", T("Vikend", "Weekend")];
   else if (t.status_kod === "praznik" || (stari && inf.z === "zatvoreno")) raz = ["praznik", inf.bs ? T(inf.bs, inf.en) : T("Praznik", "Holiday")];
-  else if (t.status_kod === "ugasen" || (stari && nr && danS < nr)) raz = ["odmor", T("Pauza do sljedećeg radnog dana", "Paused until the next trading day")];
+  else if (t.status_kod === "ugasen") raz = ["odmor", T("Pauza do sljedećeg radnog dana", "Paused until the next trading day")];
+  else if (stari) { const zt = new Date(d.azurirano).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+    return {vrsta: "kasni", naziv: T("Podaci kasne", "Data delayed"), doD: null, doK: null, zt}; }
   if (!raz) return null;
   const doD = nr ? new Date(nr + "T12:00:00").toLocaleDateString(LANG === "en" ? "en-GB" : "hr-HR", {weekday: "long", day: "numeric", month: "numeric"}) : null;
   const doK = nr ? new Date(nr + "T12:00:00").toLocaleDateString(LANG === "en" ? "en-GB" : "hr-HR", {weekday: "short", day: "numeric", month: "numeric"}).replace(/\.$/, "") : null;
@@ -2552,8 +2554,8 @@ body.nova:before{display:none!important}
   function signal(d) {
     const s = d.danas.signal, w = N("n-sig"), mir = mirovanje(d), rd = d.danas.radar || {};
     if (!s) {
-      const nasl = mir ? T("Tržište je zatvoreno", "The market is closed") : rd.faza === "obrazac" ? T("Signal u pripremi", "Signal forming") : T("Bot prati tržište", "The bot is watching the market");
-      const tekst = mir ? (mir.naziv + (mir.doD ? T(` – nastavljamo u ${mir.doD}.`, ` – we continue on ${mir.doD}.`) : "."))
+      const nasl = mir && mir.vrsta === "kasni" ? T("Čekamo svježe podatke", "Waiting for fresh data") : mir ? T("Tržište je zatvoreno", "The market is closed") : rd.faza === "obrazac" ? T("Signal u pripremi", "Signal forming") : T("Bot prati tržište", "The bot is watching the market");
+      const tekst = mir && mir.vrsta === "kasni" ? T(`Zadnje osvježenje u ${mir.zt}. Prikaz se nastavlja čim bot ponovo pošalje podatke.`, `Last update at ${mir.zt}. The view resumes as soon as the bot sends data again.`) : mir ? (mir.naziv + (mir.doD ? T(` – nastavljamo u ${mir.doD}.`, ` – we continue on ${mir.doD}.`) : "."))
         : T("Analizator provjerava signale iz više izvora. Čim jedan prođe sve provjere, ovdje se pojavi s ulazom, SL-om i TP-ovima.",
             "The analyser checks signals from many sources. As soon as one passes every check it appears here with entry, SL and TPs.");
       w.innerHTML = `<div class="n-cek"><div class="rad"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e8ba5c" stroke-width="1.5"><circle cx="12" cy="12" r="9" opacity=".4"/><circle cx="12" cy="12" r="5" opacity=".7"/><circle cx="12" cy="12" r="1.5" fill="#e8ba5c"/><path d="M12 12 19 6"/></svg></div>
